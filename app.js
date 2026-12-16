@@ -5,7 +5,7 @@ const $=id=>document.getElementById(id);
 let storageError='',game;
 try {const saved=localStorage.getItem(SAVE_KEY);game=new MythGame(saved?JSON.parse(saved):null);}
 catch(e){game=new MythGame();storageError='Could not load a checkpoint. Use Restore save if you have a backup.';}
-const guide=`MYTHLEGEND 0.95 — BROWSER PLAYTEST
+const guide=`MYTHLEGEND CLASSIC 0.95 — BROWSER EDITION
 
 Original game: Mark Fox / Foxware, 1989.
 This is an author-authorized single-player browser adaptation of the
