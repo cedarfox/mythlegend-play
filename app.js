@@ -43,6 +43,28 @@ The dragon is at sector 0,0. M moves there directly, as in v0.95;
 it is extremely dangerous to enter the lair before you are ready.
 There is no scrolling map in the recovered v0.95 game.
 
+ORIGINAL LOCATION-BASED CREATURE STRENGTH
+Monsters add Y / 3 to their base hit points. If the result is negative,
+the original code resets it to 10 HP. Beasts add X / 3 to their base
+hit points, with a minimum of 20 HP.
+
+Both add X + Y to their base experience reward. Minimum rewards are
+20 XP for monsters and 100 XP for beasts. Creature-file minimum X and
+Y values separately restrict which creatures can appear.
+
+The original Snake has 1 base HP and 600 base XP. At sector (30,30),
+it has 20 encounter HP and awards 660 XP. At (-30,-30), it still has
+20 HP but awards 540 XP. Negative coordinates reduce the coordinate
+bonuses; the minimums and monster reset still apply. Base creature-file
+stats are not final encounter values.
+
+North increases monster HP; east increases beast HP. Both directions
+increase XP rewards. South/west generally reduce these values, subject
+to the minimums and reset above. This is not distance-from-start or
+direct character-level scaling. The different X/Y formulas may have
+been intentional; their purpose is not explained in the source. They
+are preserved as original behavior, not treated as a confirmed bug.
+
 SAVE / QUIT VERSUS BROWSER CHECKPOINT
 The original rules are retained: Q only saves a character at level 1
 or higher; quitting at level 0 discards the character after confirmation.

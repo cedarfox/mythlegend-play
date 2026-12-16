@@ -33,6 +33,20 @@ not synchronized between browsers or file locations.
 To remove: delete the extracted folder. Downloaded backup saves and
 browser storage are separate; clear them if you also want to remove saves.
 
+ORIGINAL LOCATION-BASED CREATURE STRENGTH
+Monsters add Y / 3 to base HP; a negative result resets to 10 HP.
+Beasts add X / 3 to base HP, with a minimum of 20 HP. Both add X + Y
+to base XP, with minimum rewards of 20 XP for monsters and 100 for beasts.
+Creature-file minimum X/Y values separately restrict which can appear.
+North/east generally increase strength/rewards; south/west reduce them,
+subject to those minimums and the monster reset. This does not measure
+distance from the starting point or directly scale with character level.
+For example, Snake starts at 1 base HP / 600 XP. At (30,30) it has 20
+encounter HP / 660 XP; at (-30,-30), 20 HP / 540 XP.
+The different axes may be intentional; the source does not explain why.
+These rules are preserved, not classified as a confirmed bug. The same
+explanation is available from the Browser guide button above the game.
+
 LICENSE: Free personal play and free sharing of complete, unchanged
 copies only. No commercial use or modifications without written permission.
 Include all notices when sharing. Read LICENSE.txt for the complete terms.
