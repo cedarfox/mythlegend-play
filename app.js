@@ -7,7 +7,8 @@ try {const saved=localStorage.getItem(SAVE_KEY);game=new MythGame(saved?JSON.par
 catch(e){game=new MythGame();storageError='Could not load a checkpoint. Use Restore save if you have a backup.';}
 const guide=`MYTHLEGEND CLASSIC 0.95 — BROWSER EDITION
 
-Original game: Mark Fox / Foxware, 1989.
+Based on the original MythLegend game by Mark Fox / Foxware,
+copyright 1989, 1990. Browser adaptation copyright 2026 Mark Fox / Foxware.
 This is an author-authorized single-player browser adaptation of the
 recovered ARexx source. It is a first playtest build, not an Amiga emulator.
 The terminal arrangement and original ASCII title are retained. The font
@@ -121,18 +122,26 @@ No commercial use or modifications without written permission.
 See LICENSE.txt for the full terms. This is not an open-source license.`;
 const license=`MYTHLEGEND — LICENSE & CREDITS
 
-Original MythLegend v0.95: Mark Fox / Foxware, copyright 1989.
-Browser adaptation: copyright 2026 Mark Fox / Foxware.
+Based on the original MythLegend game by Mark Fox / Foxware.
+Copyright (c) 1989, 1990 Mark Fox / Foxware.
+Author-authorized browser adaptation/reconstruction, copyright (c) 2026
+Mark Fox / Foxware.
+The recovered v0.95 source bears its original 1989 notice. Classic and
+Reconstructed are adaptations of the original copyrighted game;
+Reconstructed is not the recovered original MythLegend 1.0.
 Original story, design, code, creature tables and ASCII title: Mark Fox.
 Browser port and verification: developed with Codex at Mark Fox's request.
 
 FREE PERSONAL PLAY AND UNCHANGED SHARING ONLY
 You may play for free for personal, noncommercial use and share complete,
 unchanged copies free of charge, retaining the license and credits.
+Free noncommercial hosting of unchanged browser editions is permitted.
 No commercial use, sale, monetized access, or modifications, translations,
 ports, adaptations, or distribution of modified copies without written
 permission from Mark Fox / Foxware. Normal play, save files, settings,
-and browser execution are permitted. All other rights are reserved.
+supplied personal-use editors, and browser execution are permitted.
+Keep the original-author credit accessible in all copies and hosted editions.
+All other rights are reserved.
 
 The full license is included in LICENSE.txt. It covers this game and
 adaptation; unrelated Foxware games and separately licensed third-party

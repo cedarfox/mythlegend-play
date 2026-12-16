@@ -1,5 +1,8 @@
 MYTHLEGEND 0.95 — SINGLE-PLAYER BROWSER PLAYTEST
-Original game by Mark Fox / Foxware, 1989.
+Based on the original MythLegend game by Mark Fox / Foxware.
+Copyright (c) 1989, 1990 Mark Fox / Foxware.
+Author-authorized browser adaptation, copyright (c) 2026 Mark Fox / Foxware.
+The recovered v0.95 source retains its original 1989 notice.
 
 1. Extract the whole ZIP to a folder.
 2. Open index.html in a current desktop browser.
