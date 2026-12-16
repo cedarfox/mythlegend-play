@@ -1,0 +1,98 @@
+MYTHLEGEND 0.95 BROWSER ADAPTATION — FIRST PLAYTEST BUILD
+
+Rule reference: reference/v0.95/MythLegend.txt in the private repository.
+Line numbers below refer to the recovered ARexx file, not this port.
+
+PRESERVED
+- Original ASCII intro and original player manual.
+- Six races, six classes, random rolls and stat modifiers (lines 314-444).
+- Level-scaled sector movement, with M moving directly to 0,0 (749-970).
+- Food depletion, starvation, resting, random encounters and 75-move
+  sessions (544-592). Level 0 characters still cannot save via Q.
+- Hunt, inquire/shop, search and potion events (1202-1780, 1994-2043).
+- All 20 monsters and 10 beasts, eligibility by sector, HP/XP scaling,
+  combat damage, spells, wand/potion behavior and treasure (2045-2772).
+- All 32 experience thresholds, strict greater-than comparison, one
+  level advancement per day and class-specific bonuses (2780-3180).
+- Dragon stats, treasure and retirement ending (3187-3404).
+- Source quirks: natural 1 automatically hits; failed flee does not
+  provoke an extra attack; potions, wands and spell choices do not give
+  enemies an automatic extra attack. Beast wand kills give no food.
+- Original F fight command, combat * cheat and ~ defeat shortcuts, and
+  main-menu @ / ~ move-counter shortcuts remain as in the source.
+
+BUG FIXES / EXPLICIT RESOLUTIONS
+- ARexx recursive menus and the malformed main input line (756) are
+  replaced by a serializable state machine. One choice triggers one
+  transition, without accidental fallthrough or stack growth.
+- Elf spell eligibility checks Race, rather than the impossible
+  Class1='Elf' test (1063, 2585); follows the original manual.
+- Teleport uses Ran2 for Y, rather than ignoring it (1115-1132).
+- The 70-gold energy potion requires 70, rather than checking 50 then
+  charging 70 (1546-1565). Gold cannot go negative from that purchase.
+- Pickpocket message now says 50, matching the 50 actually deducted
+  (1578-1585); the underlying monetary rule remains unchanged.
+- The five-hit-point pit trap applies its stated damage (1762-1778).
+- Healing input must be a nonnegative whole number within available mana
+  (1148-1164, 2667-2686). Invalid input cannot generate free mana.
+- Combat healing is capped at MAXHP, as it is outside combat; excess
+  potion healing no longer builds HP beyond the character's maximum.
+- Shield charges its stated 45 mana, does not stack repeatedly, and
+  armor treasure gained while shielded survives the shield's expiry
+  (2611-2625, 544-550). Recasting still spends mana without stacking.
+- Polymorph charges its stated 60 mana (2626-2638).
+- Battle healing/confuse malformed RANDOM calls, misplaced block and
+  broken mana test repaired; confuse is reachable with its 40-mana cost
+  (2644-2700). Battle heal requires the 5 magic points advertised in
+  the source menu, instead of an inconsistent hidden 4-point check.
+- Hit/miss messages are mutually exclusive; contradictory duplicate
+  messages on natural 1/20 are removed without changing hit damage.
+- Level 32 assigns Lev1, correcting the source's Lev typo (3028).
+- Dragon wand victory also triggers at exactly zero HP (3300).
+- Suicide actually ends the character rather than potentially leaving
+  an alive record in the original cleanup path (842-854, 3498).
+- Encounter selection filters eligible creatures instead of recursively
+  rereading files; an extreme sector with no eligible creatures returns
+  safely. The conditional distribution is unchanged in normal sectors.
+- Non-magical characters have a defined MAXMANA=0 rather than an
+  uninitialized ARexx symbol; they still do not have mana or spells.
+
+PLATFORM ADAPTATIONS
+- Local browser terminal using system monospace fonts. Original SkyPix
+  and ANSI terminal transport codes are replaced by HTML/CSS; the exact
+  Amiga font/palette has not been established. No scrolling map is added.
+- Local checkpoint after each input permits suspending a tab, including
+  level 0 and midcombat. Q keeps the original save/quit level restriction.
+  Checkpoints retain remaining moves; explicit saved-character resume
+  begins a new 75-move session. No calendar-day access restriction added.
+- Backup/restore JSON saves are additional transport conveniences.
+- BBS login/password, sysop chat and mail are unavailable. Settings
+  retains a password explanation, name, expert mode and color toggle.
+  P lists the one local character; notices stay on the same device.
+- No multiplayer, server, PvP, scrolling map, new monsters, new classes,
+  altered difficulty tuning, paid services or emulator dependencies.
+
+LIMITS
+This is a source-based playtest port. It has not been compared end to end
+with a running Amiga v0.95 installation. Random streams differ from the
+ARexx time-seeded generator; distributions are retained, not identical
+sequences. JavaScript numbers may differ from ARexx's nine-digit numeric
+precision at extreme values. BBS messaging is not reimplemented.
+The original archive is retained intact in originals/v0.95/myth.lzh.
+
+CONFIGURATION FOLLOW-UP — DECEMBER 15, 2026
+- Restored all original gameplay/operator user-definable variables from
+  main-program lines 43–55 in Game setup and editable settings.js.
+- Counts now select only the first monnumb / beanumb rows before the
+  original sector filtering, including custom tables / added rows.
+- Original moves, dragon HP/gold and strict levhigh threshold are applied.
+  Defaults remain 75 turns, 20 monsters, 10 beasts, 1700 dragon HP,
+  100000000 dragon gold, and Guild eligibility above level 5.
+- Local Guild records persist between characters and in backups, up to
+  the latest 500 entries. Host/operator identities are also configurable.
+- Setup does not reset a current session's moves or rewrite an opponent
+  already in combat. Old checkpoint migration preserves character state.
+- Invalid setup/table input is rejected atomically. Browser validation
+  ranges and replaced Amiga/BBS paths are documented in CONFIGURATION.txt.
+- Added a deterministic crossed-swords desktop/favicon graphic based on
+  the original ASCII title. Original intro artwork remains unchanged.
