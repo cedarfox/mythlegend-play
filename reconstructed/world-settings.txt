@@ -1,0 +1,103 @@
+# MythLegend Reconstructed settings — plain text, format 1
+# Lines beginning with # are comments. Features use on or off.
+
+[settings]
+moves 9999
+cityRate 10
+dungeonRate 100
+innPrice 20
+inquireMarkupMin 10
+inquireMarkupMax 40
+startMinX -30
+startMaxX 10
+startMinY -30
+startMaxY 10
+
+[features]
+cities on
+dungeons on
+shops on
+inns on
+innProtection on
+pvp off
+messaging on
+customEncounters on
+offlineRest on
+stealthProgression off
+armorDamageReduction off
+
+[monsters]
+# name HP AC hit damage XP treasure bonus level die minX minY
+Kobold 3 6 20 -3 750 2 1 1 6 -1000000 -1000000
+Goblin 4 5 20 -2 1000 3 9 1 6 -1000 -1000
+Orc 5 5 20 -1 1500 2 10 1 6 -100 -100
+Ogre 7 8 20 0 3000 2 15 2 8 0 0
+Uruk-Hai 8 3 19 2 5000 2 20 2 8 150 150
+Troll 15 2 13 5 7500 2 40 6 12 600 600
+Floating_Eye 8 7 18 4 4000 0 0 2 8 150 150
+Novice_Warrior 4 5 19 6 3500 2 15 2 6 80 80
+Novice_Rogue 4 5 19 4 3300 3 0 2 6 90 90
+Novice_Mage 4 5 19 4 3400 3 0 2 6 100 100
+Novice_Cleric 4 5 19 4 3400 3 0 2 6 110 110
+Harpy 10 3 16 10 5900 2 20 4 8 200 200
+Hill_Giant 18 7 14 9 8000 2 50 6 8 600 600
+Stone_Giant 17 4 15 8 8050 2 40 6 8 625 625
+Frost_Giant 16 6 15 9 7800 2 20 5 8 650 650
+Fire_Giant 18 5 15 9 8100 2 30 6 12 700 700
+Warrior 11 3 14 11 7500 2 15 5 12 680 680
+Rogue 10 4 15 10 7300 3 0 5 10 690 690
+Mage 9 4 15 9 7400 3 0 5 10 700 700
+Cleric 10 4 15 9 7000 3 0 5 10 710 710
+
+[beasts]
+# name HP AC hit damage XP treasure bonus level die minX minY
+Dog 2 6 20 -3 500 1 2 1 6 -100000000 -1000000000
+Snake 1 5 19 -2 600 1 2 1 6 -100 -100
+Porcupine 3 5 20 -1 900 1 2 1 5 0 0
+Wolf 5 8 19 -1 1900 1 4 2 6 50 50
+Bear 12 3 17 4 3000 1 9 4 10 200 200
+Lion 10 4 18 8 2500 1 6 3 7 160 160
+Snow_Bear 15 2 15 5 5000 1 10 3 11 500 500
+Giant_Snake 5 6 18 8 2000 1 6 2 6 150 150
+Giant_Spider 6 6 17 9 2500 1 3 3 7 200 200
+Green_Ooze 2 1 20 3 1500 0 0 1 3 99 99
+
+[cityMonsters]
+# name HP AC hit damage XP treasure bonus level die minX minY
+Rat 1 7 20 -4 400 2 2 1 6 -1000000 -1000000
+Raccoon 2 7 20 -3 450 2 2 1 6 -1000000 -1000000
+Monkey 2 6 20 -3 500 2 2 1 6 -1000000 -1000000
+Dog 2 6 20 -3 500 0 0 1 6 -100000000 -1000000000
+Bandit 4 5 19 0 1500 2 2 1 6 -1000000 -1000000
+
+[dungeonMonsters]
+# name HP AC hit damage XP treasure bonus level die minX minY
+Kobold 3 6 20 -3 750 2 1 1 6 -1000000 -1000000
+Goblin 4 5 20 -2 1000 3 9 1 6 -1000 -1000
+Orc 5 5 20 -1 1500 2 10 1 6 -100 -100
+Ogre 7 8 20 0 3000 2 15 2 8 0 0
+Troll 15 2 13 5 7500 2 40 6 12 600 600
+Floating_Eye 8 7 18 4 4000 0 0 2 8 150 150
+Novice_Rogue 4 5 19 4 3300 3 0 2 6 90 90
+Novice_Mage 4 5 19 4 3400 3 0 2 6 100 100
+Stone_Giant 17 4 15 8 8050 2 40 6 8 625 625
+Mage 9 4 15 9 7400 3 0 5 10 700 700
+
+[items]
+# id kind amount price shop name (name may contain spaces)
+food food 5 10 general Five days of food
+key key 1 15 general Dungeon key
+rope rope 1 25 general Rope
+potion potion 1 70 magical Healing potion
+wand wand 1 400 magical Single-use magical wand
+stealth-potion stealth 1 500 magical Stealth potion +1
+skill skill 1 250 magical Fighting-skill potion
+sword1 sword 1 100 blacksmith Sword +1
+sword2 sword 2 300 blacksmith Sword +2
+sword3 sword 3 600 blacksmith Sword +3
+sword4 sword 4 950 blacksmith Sword +4
+sword5 sword 5 1350 blacksmith Sword +5
+sword6 sword 6 1900 blacksmith Sword +6
+sword7 sword 7 3200 blacksmith Sword +7
+armor1 armor 1 150 blacksmith Enchanted leather armor +1
+armor2 armor 2 600 blacksmith Enchanted armor +2

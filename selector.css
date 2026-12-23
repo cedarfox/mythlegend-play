@@ -1,0 +1,70 @@
+
+#mythlegend-editions{--ml-font:16px;--ml-bg:#080d10;--ml-panel:#101b22;--ml-blue:#174b7b;--ml-cyan:#a0e6f2;--ml-gold:#edce85;--ml-ink:#d2e0e5;--ml-muted:#9db0ba;--ml-border:#496370}
+#mythlegend-editions *{box-sizing:border-box}
+#mythlegend-editions .ml-screen *{font-family:Consolas,'Courier New',monospace}
+#mythlegend-editions .ml-screen{background:var(--ml-bg);color:var(--ml-ink);font:var(--ml-font)/1.55 Consolas,'Courier New',monospace;border:2px solid #718b98;min-height:950px;display:flex;flex-direction:column}
+#mythlegend-editions .ml-bar{background:var(--ml-blue);color:#d5ebf5;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:2px solid #718b98;font-weight:bold;flex-wrap:wrap}
+#mythlegend-editions .ml-bar small{font-size:12px;letter-spacing:.07em;font-weight:normal}
+#mythlegend-editions .ml-content{padding:26px 28px 22px;flex:1}
+#mythlegend-editions .ml-hero{text-align:center;padding:4px 0 22px;border-bottom:1px solid var(--ml-border);margin-bottom:24px}
+#mythlegend-editions .ml-emblem{width:54px;height:54px;display:block;margin:0 auto 10px}
+#mythlegend-editions .ml-wordmark{font-size:32px;font-weight:bold;letter-spacing:.14em;color:var(--ml-cyan);line-height:1.2;overflow-wrap:anywhere}
+#mythlegend-editions .ml-subtitle{font-size:12px;letter-spacing:.17em;color:var(--ml-gold);margin:10px 0 0}
+#mythlegend-editions .ml-heading{font-size:17px;color:var(--ml-cyan);margin:0 0 18px;font-weight:normal}
+#mythlegend-editions .ml-choices{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#mythlegend-editions .ml-choice{border:1px solid var(--ml-border);background:var(--ml-panel);padding:20px;display:flex;flex-direction:column;min-width:0;position:relative}
+#mythlegend-editions .ml-choice.ml-recon{border-color:#88744d}
+#mythlegend-editions .ml-kicker{font-size:11px;letter-spacing:.08em;color:var(--ml-cyan);margin:0 0 12px}
+#mythlegend-editions .ml-recon .ml-kicker{color:var(--ml-gold)}
+#mythlegend-editions h3{font-size:22px;line-height:1.25;margin:0 0 13px;font-weight:bold;color:var(--ml-cyan)}
+#mythlegend-editions .ml-recon h3{color:var(--ml-gold)}
+#mythlegend-editions .ml-choice p{font-size:15px;margin:0 0 14px;line-height:1.65}
+#mythlegend-editions .ml-choice .ml-note{font-size:13px;color:var(--ml-muted);margin-bottom:18px}
+#mythlegend-editions .ml-history{font-size:13px;color:var(--ml-gold);border-left:2px solid #88744d;padding-left:12px;margin-bottom:18px}
+#mythlegend-editions .ml-play{font:inherit;font-weight:bold;background:#0b2735;color:var(--ml-cyan);border:1px solid #668e9e;padding:11px 12px;min-height:48px;text-align:left;cursor:pointer;margin-top:auto}
+#mythlegend-editions .ml-recon .ml-play{background:#292418;border-color:#9c865a;color:var(--ml-gold)}
+#mythlegend-editions .ml-play:hover{filter:brightness(1.23)}
+#mythlegend-editions .ml-play:focus-visible{outline:2px solid var(--ml-gold);outline-offset:3px}
+#mythlegend-editions .ml-prompt{border-block:1px solid var(--ml-border);padding:14px 0;color:var(--ml-cyan);margin-top:24px;font-size:14px;min-height:52px}
+#mythlegend-editions .ml-prompt strong{color:var(--ml-gold)}
+#mythlegend-editions .ml-save-note{font-size:12px;color:var(--ml-muted);margin:12px 0 0}
+#mythlegend-editions .ml-footer{background:#18242c;border-top:1px solid var(--ml-border);padding:12px 18px;font-size:11px;line-height:1.7;color:#b8cbd5;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mythlegend-editions .ml-menu .ml-content{padding:24px 30px}
+#mythlegend-editions .ml-menu .ml-hero{display:grid;grid-template-columns:56px 1fr;gap:18px;text-align:left;align-items:center;padding-bottom:22px}
+#mythlegend-editions .ml-menu .ml-emblem{margin:0}
+#mythlegend-editions .ml-menu .ml-wordmark{font-size:29px}
+#mythlegend-editions .ml-menu .ml-choices{grid-template-columns:1fr;gap:0;border-block:1px solid var(--ml-border)}
+#mythlegend-editions .ml-menu .ml-choice{display:grid;grid-template-columns:44px 1fr;column-gap:16px;border:0;padding:22px 0;background:transparent}
+#mythlegend-editions .ml-menu .ml-choice+.ml-choice{border-top:1px dashed var(--ml-border)}
+#mythlegend-editions .ml-menu .ml-number{grid-column:1;grid-row:1 / span 5;color:var(--ml-gold);font-size:24px;line-height:1.4}
+#mythlegend-editions .ml-menu .ml-choice>*:not(.ml-number){grid-column:2}
+#mythlegend-editions .ml-menu h3{font-size:21px;margin-bottom:9px}
+#mythlegend-editions .ml-menu .ml-choice p{margin:0 0 10px}
+#mythlegend-editions .ml-menu .ml-choice .ml-kicker{font-size:11px}
+#mythlegend-editions .ml-menu .ml-history{font-size:13px;margin:0 0 12px}
+#mythlegend-editions .ml-menu .ml-play{width:fit-content;padding:8px 18px;font-size:14px}
+@media(max-width:600px){
+ #mythlegend-editions .ml-screen{min-height:1540px}
+ #mythlegend-editions .ml-bar{padding:12px;font-size:14px}
+ #mythlegend-editions .ml-bar small{display:none}
+ #mythlegend-editions .ml-content,#mythlegend-editions .ml-menu .ml-content{padding:22px 16px}
+ #mythlegend-editions .ml-wordmark{font-size:25px;letter-spacing:.09em}
+ #mythlegend-editions .ml-subtitle{letter-spacing:.07em;font-size:11px}
+ #mythlegend-editions .ml-choices{grid-template-columns:1fr;gap:18px}
+ #mythlegend-editions .ml-choice{padding:18px}
+ #mythlegend-editions .ml-menu .ml-hero{grid-template-columns:1fr;text-align:center;gap:12px}
+ #mythlegend-editions .ml-menu .ml-emblem{margin:auto}
+ #mythlegend-editions .ml-menu .ml-wordmark{font-size:25px}
+ #mythlegend-editions .ml-menu .ml-choice{grid-template-columns:30px 1fr;column-gap:10px}
+}
+@media(max-width:360px){#mythlegend-editions .ml-screen{min-height:1740px}}
+
+:root{color-scheme:dark;font-family:Consolas,'Courier New',monospace;background:#141e25}
+body{margin:0;padding:20px;background:radial-gradient(ellipse at top,#283842,#10181e 80%);min-height:100svh}
+#mythlegend-editions{max-width:1180px;margin:0 auto}
+#mythlegend-editions .ml-screen{min-height:calc(100svh - 40px)}
+#mythlegend-editions .ml-play{display:block;text-decoration:none}
+#mythlegend-editions .ml-build{font-size:12px;color:var(--ml-muted);margin:0 0 12px}
+#mythlegend-editions .ml-footer a{color:#b8e6ef}
+#mythlegend-editions .ml-footer .ml-footer-links{display:flex;gap:14px;flex-wrap:wrap;align-content:center}
+@media(max-width:600px){body{padding:8px}#mythlegend-editions .ml-screen{min-height:calc(100svh - 16px)}}

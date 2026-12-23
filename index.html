@@ -1,61 +1,22 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <title>MythLegend Classic 0.95 — Browser Edition · Foxware</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="assets/mythlegend.ico" sizes="any">
-</head>
-<body>
-  <main>
-    <header><span class="window-mark" aria-hidden="true">▣</span><h1>MythLegend Classic 0.95</h1><span class="edition" id="edition">Foxware · Single player</span><button id="fullscreen" aria-label="Toggle full screen">↗</button></header>
-    <nav aria-label="Game tools">
-      <button id="instructions">Instructions</button><button id="guide">Browser guide</button><button id="license">License &amp; credits</button>
-      <button id="setup">Game setup</button><button id="guild">Guild</button>
-      <span class="spacer"></span><button id="backup">Backup save</button><button id="restore">Restore save</button><input id="restoreFile" type="file" accept=".json,application/json" hidden>
-    </nav>
-    <section id="terminal" aria-label="MythLegend game terminal">
-      <pre id="screen"></pre>
-      <pre id="messages" role="status" aria-live="polite" aria-atomic="true"></pre>
-      <form id="commandForm" autocomplete="off">
-        <label id="prompt" for="command">&gt;</label><span class="input-wrap"><input id="command" type="text" maxlength="61" spellcheck="false" autocapitalize="characters" aria-label="Game command"><span class="cursor" aria-hidden="true">▌</span></span><button id="send" type="submit">Enter ↵</button>
-      </form>
-      <div id="keypad" aria-label="Available commands"></div>
-    </section>
-    <footer><span id="saveStatus" role="status">Local single-player · Offline ready</span><span>Keyboard commands work immediately · ? shows the menu</span></footer>
-  </main>
-  <dialog id="document"><div class="dialog-top"><h2 id="documentTitle"></h2><button id="closeDocument">Close ×</button></div><pre id="documentText"></pre></dialog>
-  <dialog id="setupDialog" aria-labelledby="setupTitle">
-    <form id="setupForm">
-      <div class="dialog-top"><h2 id="setupTitle">Game setup — original operator settings</h2><button id="cancelSetup" type="button">Cancel ×</button></div>
-      <div class="setup-body">
-        <p>Original v0.95 defaults are retained until you change them. Setup is stored on this device and in backup saves.</p>
-        <div class="setup-grid">
-          <label>Board / host name <input id="cfg-bbsname" name="bbsname" maxlength="60" required></label>
-          <label>Operator name <input id="cfg-sysopname" name="sysopname" maxlength="60" required></label>
-          <label>Moves per session <input id="cfg-moves" name="moves" type="number" min="1" max="1000000" step="1" required></label>
-          <label>Guild threshold (level must exceed) <input id="cfg-levhigh" name="levhigh" type="number" min="0" max="32" step="1" required></label>
-          <label>Monster entries enabled (first N rows) <input id="cfg-monnumb" name="monnumb" type="number" min="1" step="1" required></label>
-          <label>Beast entries enabled (first N rows) <input id="cfg-beanumb" name="beanumb" type="number" min="1" step="1" required></label>
-          <label>Dragon hit points <input id="cfg-dragHP" name="dragHP" type="number" min="1" max="1000000000" step="1" required></label>
-          <label>Dragon gold <input id="cfg-dragGold" name="dragGold" type="number" min="0" max="1000000000000" step="1" required></label>
-        </div>
-        <p>Moves apply when creating a character or starting the next saved session; remaining moves do not reset. Creature counts and dragon values apply to future encounters. An ongoing fight keeps its current opponent.</p>
-        <details><summary>Edit original monster and beast files</summary>
-          <p>Counts select the first N rows, then sector restrictions apply. These are creature types, not encounter limits. Add rows before increasing the counts. Supported range: 1–500 rows per file.</p>
-          <p class="file-format">name HP AC hit damage XP treasure bonus level die minX minY</p>
-          <p>Use underscores inside names. Treasure: 0 none, 1 food, 2 gold, 3 random item. MinX / MinY control where a creature appears. Keep the first entry's minimum sectors very low to cover the starting area.</p>
-          <label>Monsters <textarea id="cfg-monsters" name="monsters" rows="10" spellcheck="false" required></textarea></label>
-          <label>Beasts <textarea id="cfg-beasts" name="beasts" rows="8" spellcheck="false" required></textarea></label>
-        </details>
-        <p>Amiga folder paths and BBS transport/login settings are replaced by local checkpoints and backup saves. Name, expert mode and display colors remain under X in the game.</p>
-        <p id="setupError" role="alert"></p>
-        <div class="setup-actions"><button id="originalDefaults" type="button">Original 0.95 defaults</button><button id="fileDefaults" type="button">Load settings.js</button><button type="submit">Save setup</button></div>
-      </div>
-    </form>
-  </dialog>
-  <script src="original-data.js"></script><script src="settings.js"></script><script src="engine.js"></script><script src="app.js"></script><script src="setup.js"></script>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="description" content="Choose MythLegend Classic 0.95, based on the recovered November 1989 game, or the author-directed reconstruction of the later 1.0 design."><title>MythLegend — Choose your edition · Foxware</title><link rel="stylesheet" href="selector.css?v=editions-1"><link rel="icon" href="assets/mythlegend.ico" sizes="any"></head><body><main id="mythlegend-editions">
+<section aria-label="Choose a MythLegend edition">
+ <div class="ml-screen">
+  <div class="ml-bar"><span>▣ MythLegend · Choose your edition</span><small>THE FOXES DEN BBS</small></div>
+  <div class="ml-content">
+   <div class="ml-hero">
+    <svg class="ml-emblem" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#a0e6f2" stroke-width="2"><path d="M14 9L47 42L43 46L10 13Z M9 40L24 55 M15 48L8 55 M40 9L8 42L12 46L44 13Z M40 40L55 55 M48 48L55 55"/><path stroke="#edce85" d="M19 19L45 45 M45 19L19 45"/></g></svg>
+    <div class="ml-wordmark">MYTHLEGEND</div><p class="ml-subtitle">ENTER THE KINGDOM OF ERIMAR</p>
+   </div>
+   <h2 class="ml-heading">Choose an adventure:</h2>
+   <div class="ml-choices">
+    <section class="ml-choice"><div class="ml-kicker">RECOVERED EDITION · NOVEMBER 1989</div><h3>Classic 0.95</h3><p>A browser adaptation built to play like the actual MythLegend 0.95—an earlier version released in November 1989.</p><p class="ml-note">Based on the recovered original v0.95 code.</p><a class="ml-play" data-choice="classic" href="classic/index.html">1) Play Classic 0.95 →</a></section>
+    <section class="ml-choice ml-recon"><div class="ml-kicker">AUTHOR-DIRECTED RECONSTRUCTION</div><h3>MythLegend<br>Reconstructed</h3><p class="ml-build">Browser build 0.1111</p><p>A reconstructed game intended to resemble the later MythLegend 1.0.</p><div class="ml-history">MythLegend 1.0 was registered with the Copyright Office in June 1990. The original 1.0 program has not been found or recovered.</div><p class="ml-note">Based on surviving code, map notes, and the original author’s recollections.</p><a class="ml-play" data-choice="reconstructed" href="reconstructed/index.html">2) Play Reconstructed →</a></section>
+   </div>
+   <div class="ml-prompt" role="status" aria-live="polite"><strong>&gt;</strong> Choose 1 for Classic 0.95 or 2 for Reconstructed.</div>
+   <p class="ml-save-note">Each edition keeps its own saves. You can return here to choose another edition.</p>
+  </div>
+  <div class="ml-footer"><span>Original MythLegend © 1989, 1990 Mark Fox / Foxware<br>Browser adaptations © 2026 Mark Fox / Foxware</span><span class="ml-footer-links"><a href="downloads/MythLegend-0.95-Browser.zip">Download 0.95</a><a href="downloads/MythLegend-Reconstructed-0.1111-Browser.zip">Download Reconstructed</a><a href="LICENSE.txt">License &amp; credits</a></span></div>
+ </div>
+</section>
+</main><script src="selector.js?v=editions-1"></script></body></html>

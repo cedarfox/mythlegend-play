@@ -1,0 +1,17 @@
+# id kind amount price shop name
+food food 5 10 general Five days of food
+key key 1 15 general Dungeon key
+rope rope 1 25 general Rope
+potion potion 1 70 magical Healing potion
+wand wand 1 400 magical Single-use magical wand
+stealth-potion stealth 1 500 magical Stealth potion +1
+skill skill 1 250 magical Fighting-skill potion
+sword1 sword 1 100 blacksmith Sword +1
+sword2 sword 2 300 blacksmith Sword +2
+sword3 sword 3 600 blacksmith Sword +3
+sword4 sword 4 950 blacksmith Sword +4
+sword5 sword 5 1350 blacksmith Sword +5
+sword6 sword 6 1900 blacksmith Sword +6
+sword7 sword 7 3200 blacksmith Sword +7
+armor1 armor 1 150 blacksmith Enchanted leather armor +1
+armor2 armor 2 600 blacksmith Enchanted armor +2

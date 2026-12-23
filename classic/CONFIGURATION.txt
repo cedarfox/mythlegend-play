@@ -1,0 +1,93 @@
+MYTHLEGEND 0.95 — ORIGINAL CONFIGURABILITY REVIEW AND BROWSER SETUP
+
+Open Game setup above the game terminal. These are operator settings;
+the in-game X menu retains name, expert mode and display settings.
+
+ORIGINAL MAIN-PROGRAM USER-DEFINABLE VARIABLES (lines 43–55)
+Original key    Default          Browser behavior
+bbsname        The Foxes Den     Host name in the window header / Guild.
+sysopname      Mark Fox          Operator identity in setup / Guild.
+moves          75               Moves per session. New characters and newly
+                                resumed saved sessions use this allowance.
+                                An active session's remaining moves are kept.
+levhigh        5                Guild eligibility is level GREATER THAN this
+                                value, as in the original death routine.
+monnumb        20               Select from first N monster rows.
+beanumb        10               Select from first N beast rows.
+dragHP         1700             HP of the next dragon encounter.
+dragGold       100000000         Dragon treasure base, plus the original d6.
+
+The original path, path2, path3 and path4 values selected Amiga save,
+program, notice and mail locations. The browser uses local checkpoints,
+Backup save / Restore save, and a local notice instead. It has no BBS mail
+server or configurable Amiga directory paths. The ARexx address selected
+Skyline/Atredes/SkyTerm; browser rendering replaces that transport.
+
+CREATURE FILES
+The original B_M.doc tells the operator to edit Monsters/Beasts and update
+the corresponding count. Both tables can now be edited under Game setup's
+expandable "Edit original monster and beast files" section. Add rows and
+set the count to include them; reducing the count selects just the first N.
+The original sector-eligibility test is then applied to that subset.
+This does not cap encounters or the number of creatures alive in a world.
+
+One line per creature; name followed by eleven whole numbers:
+name HP AC hit damage XP treasure bonus level die minX minY
+
+Example original monster:
+Kobold 3 6 20 -3 750 2 1 1 6 -1000000 -1000000
+
+Names use underscores or hyphens rather than spaces. HP is base health;
+the original sector scaling still applies. AC is armor class; hit is its
+THAC0-like hit value. Damage is the modifier added to a roll from 0 to die;
+at least one positive damage result must be possible. XP is base experience,
+with the original sector adjustment. Treasure: 0 none, 1 food, 2 gold,
+3 random item. Bonus is the food/gold modifier. Level is retained from the
+original file even though the combat formula uses the player's level.
+minX/minY are minimum sectors; keep the first creature's thresholds very
+low so encounters remain possible. Invalid or impossible rows are rejected.
+
+Browser validation supports 1–500 rows per table, at least one selected row,
+whole-number values, names up to 40 characters, moves 1–1,000,000,
+Guild threshold 0–32, dragon HP 1–1,000,000,000 and gold 0–1,000,000,000,000.
+These are validation bounds, not changes to the original default rules.
+
+SAVING / RESETTING
+Save setup changes only the setup; it does not reset the adventure or grant
+more moves to an active session. Current fights keep their opponent; the
+next encounter uses the updated tables / dragon settings. Settings are
+saved locally and travel with Backup save / Restore save.
+
+settings.js is a human-editable offline settings file with the original
+keys. It loads by default on a fresh browser checkpoint. Existing local
+settings take precedence. After editing it, refresh, then choose Game setup,
+Load settings.js, Save setup. Do not edit original-data.js to configure play.
+Original 0.95 defaults fills the setup form with the recovered values/tables;
+Save setup commits them. Cancel discards edits to the form.
+
+GUILD
+The original levhigh threshold now controls a persistent local Guild list,
+viewable from the Guild button. Qualifying characters are recorded at death
+or dragon retirement. Starting a new character retains the list and setup.
+Up to the latest 500 records are kept with the local checkpoint. Old saved
+characters without setup/Guild data are upgraded without resetting them.
+
+OTHER MATERIAL REVIEWED
+Original player settings: name, BBS password, expert mode, graphics mode.
+The browser keeps name/expert/display and explains the unavailable BBS
+password option. BBS chat and mail remain unavailable in single-player.
+Original CharEd 0.1 is a separate administrator character-creation utility,
+not a game-configuration file. Its arbitrary character editing is not added
+to the player settings by this configuration update.
+
+PLATFORM AND ICON
+The game is static HTML/CSS/JavaScript, designed for Windows, Linux and
+macOS browsers; no server or Windows emulator is required. Windows Chrome
+is the directly tested platform. The included crossed-swords icon is based
+on Mark Fox's original ASCII title, with a period-style blue window bar.
+assets/mythlegend.ico has seven Windows sizes; SVG and PNG are included.
+
+LICENSE
+Supported settings and personal creature overrides are permitted for play;
+the separate restriction on distributing modified packages still applies.
+See LICENSE.txt. The preserved original archive is unchanged.
