@@ -326,6 +326,7 @@ function showHistory(){
 function showNotice(){const body=panel('Notice board');body.append(el('p',world.s.notice));if(active){const text=el('textarea');text.maxLength=200;text.rows=3;text.setAttribute('aria-label','New notice');body.append(text,button('Post notice',()=>transaction(w=>{w.s.notice=text.value.trim();})));}}
 function showSettings(){
   const body=panel('Game setup — world operator'),form=el('form'),grid=el('div',undefined,'settings-grid');form.style.display='block';body.append(el('p','These settings apply to every player in this world. Up to 100 characters may be alive at once.'),el('p','Rules are chosen when the world is created and remain fixed. On a future server, this menu belongs to the world operator.'));
+  const localData=el('a','Clear both editions’ local data');localData.href='https://cedarfox.github.io/mythlegend-play/#local-data';localData.className='danger-action';body.append(localData);
   body.append(el('h3','World backup / restore'));actions(body,[['Backup world',backupWorld],['Restore world',()=>$('restoreFile').click(),true]]);
   const initial=Boolean(world.s.setup&&!world.s.setup.complete),locked=Boolean(world.s.setup?.locked),worldFields={};
   body.append(el('p',initial?'Choose your settings. Creating the world locks them for every player.':'These settings are locked for this world. Complete reset returns to first-use setup.'));

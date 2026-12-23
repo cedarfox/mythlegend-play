@@ -58,3 +58,6 @@ project. Keep the author's credits and notices with all copies.
 Only distributable browser games, their notices and offline ZIPs are published
 here. Original archives, private development records and player saves are not.
 GitHub Pages publishes the root of `main`.
+
+
+The red Clear MythLegend local data button removes both editions from this browser only. Download each edition backup and confirm first; Death Wheel and downloaded files are preserved.
