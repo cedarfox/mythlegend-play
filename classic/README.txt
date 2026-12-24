@@ -19,6 +19,9 @@ save details, and compatibility notes. Commands work immediately; names
 and healing amounts need Enter. You can also click the command buttons.
 
 Movement: 7 NW, 8 N, 9 NE, 4 W, 6 E, 1 SW, 2 S, 3 SE.
+Each keypress moves one square and uses one turn, at every level. Diagonal
+steps change both coordinates by one and still use one turn. This is an
+author-requested browser movement correction; recovered source is retained.
 5 Rest; H Hunt; S Search; I Inquire; C Character; U Use potion; 0 Cast.
 F Fight; M Go to 0,0; E Enter lair at 0,0; ? Menu; X Settings; Q Quit.
 

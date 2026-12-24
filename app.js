@@ -27,7 +27,7 @@ H Hunt for food       S Search countryside     I Inquire / shops
 C Character / items   U Use a healing potion   0 Cast spells
 F Fight a monster     M Go to sector 0,0       E Enter dragon's lair
 X Settings            ? Full menu             Q Save / quit
-K Suicide (confirmation required)
+K End character (confirmation required)
 P Local character     N Local notice
 Y Sysop chat and W BBS mail are unavailable in single-player mode.
 
@@ -39,7 +39,7 @@ The original Instructions button reproduces the recovered player manual.
 PLAYING
 Explore, hunt to replenish food, rest to recover hit points and mana,
 and gain experience from combat. Moving farther changes the creatures
-you can encounter. Movement distance increases with your level.
+you can encounter. Each move is one square and one turn at every level; diagonals change both coordinates by one.
 The dragon is at sector 0,0. M moves there directly, as in v0.95;
 it is extremely dangerous to enter the lair before you are ready.
 There is no scrolling map in the recovered v0.95 game.

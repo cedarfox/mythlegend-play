@@ -1,4 +1,4 @@
-MYTHLEGEND RECONSTRUCTED 0.1113 — BROWSER EDITION
+MYTHLEGEND RECONSTRUCTED 0.1114 — BROWSER EDITION
 
 FIRST USE AND FIXED WORLD RULES (0.1109)
 Before registering players, set up the world name/operator, map seed, starting
@@ -55,12 +55,13 @@ right, descriptions/messages below. On a narrow phone screen the menu stacks.
 ASCII makes all game-screen text white; ANSI adds terrain/text colors.
 ANSI retains the same text symbols. Outdoor roads (#) are light gray for
 visibility rather than the documented black; interior walls (#) are white.
-Use the command field, keyboard command keys, or on-screen buttons.
+Use the command field or keyboard command keys. Gameplay choices are plain
+BBS text; there are no mouse buttons inside the active play area.
 Arrow keys also move from anywhere on the game screen; Home/End/PageUp/
 PageDown provide diagonals. No click in the command field is needed.
 7 NW, 8 N, 9 NE, 4 W, 6 E, 1 SW, 2 S, 3 SE. 5 REST.
 H Hunt (outside); S Search; I Inquire/catalog; C your Character; U potion;
-0 Cast; E Enter/use door/stairs; Q Save/logout; K Suicide (confirmation).
+0 Cast; E Enter/use door/stairs; Q Save/logout; K End character (confirmation).
 P Players; W/Y nearby mail; A player attacks; ? Guide; N Notice.
 X Change Settings opens the original-style character options: name, local
 password, Expert Mode and Graphics Mode. World settings stays a separate
@@ -76,8 +77,9 @@ cities, three dungeon entrances, and the Dragon Fortress. The 80x64 world
 has 5,120 sectors, a chosen geometry for the documented sector count.
 Random starts are passable and connected to the settlement/entrance network.
 Water and mountains block movement; diagonal corner cutting is prevented.
-Overworld movement retains v0.95's level-based distance, stopping at blocked
-terrain or an entrance. Interior movement is one tile per action.
+Each movement keypress moves one square and uses one turn, at every level,
+both outdoors and inside. Diagonal steps change X and Y by one each and
+still use one turn. Blocked terrain and diagonal corners remain impassable.
 
 World symbols: space plains, & forest, ~ marsh/scrub, = desert, # road,
 . water, ^ mountains, C city, D dungeon/cave, F dragon fortress, @ player.
@@ -128,8 +130,8 @@ Shop and Inquire stock share an editable item catalog. Inquire is a traveling
 seller, rolling an integer 10–40% markup per item by default (adjustable).
 Prices are shown before purchase and remain fixed for that offer. Shops use the recovered sword prices, 70-gold healing
 potion, 400-gold wand and 250-gold fighting potion as base prices.
-The standard food pack supplies 10 food for 5 gold at a shop; Inquire adds
-its normal markup. Existing untouched 5-food/10-gold packs upgrade on load;
+The standard food pack supplies 10 food for 5 gold everywhere, including
+the traveling Inquire merchant. Other items retain the traveling markup. Existing untouched 5-food/10-gold packs upgrade on load;
 custom food items and prices are preserved.
 Shops and traveling Inquire merchants buy 10 food for 3 gold. Other owned
 items sell at about 70% of their shop value, rounded down to whole gold.
@@ -203,7 +205,7 @@ are hidden, including in damage messages. No XP is awarded for player kills.
 The survivor receives all transferable gold, food, weapon/armor bonuses,
 wands, potions, keys and rope. The dead character goes into player history.
 Closing a tab does not undo combat. A logged-in opponent can resolve the
-disconnected player's automatic turn using the displayed button.
+disconnected player's automatic turn using the displayed 1 key.
 
 After successful escape the character retreats to reachable nearby terrain.
 An OFFLINE escapee can automatically take normal rest turns using food and
@@ -277,7 +279,7 @@ coordinate origin; only the portion of the bounds available in that old
 map can be used. Bounds with no connected passable land are rejected.
 Original coordinate-based monster HP and experience rules remain in force.
 
-Combat shows cyan status and clickable labeled choices beside amber results
+Combat shows cyan status and keyboard-labeled choices beside amber results
 that update in place, following the original ANSI presentation. The choices also work with the keyboard; there are no duplicate
 bare-number buttons beneath them.
 
@@ -780,3 +782,23 @@ VERSION 0.1113 — WHOLE FOOD DISPLAY
 Food displays as a whole number, rounded down. The stored amount retains
 its tenths; this does not change food consumption, rewards, trade prices
 or starvation. Existing saves do not need a reset.
+
+VERSION 0.1114 — ONE-SQUARE MOVEMENT
+Every ordinary movement keypress moves one square and uses one full turn,
+including diagonal steps, at every level. Level 1 no longer jumps three
+squares. The Classic browser edition receives the same author-requested
+correction. Fractional food remains stored; whole food is still displayed.
+Reload the game page to update its program; Refresh view reloads only the
+saved world. No character or world reset is needed.
+
+INN KEYBOARD CONTROLS
+Inside an inn, R offers a room at the displayed price; Y pays and N cancels.
+After payment, 5 rests with meals included. L shows exit help; stand on O
+and press E to leave. Use the displayed keyboard keys for these choices.
+
+GAMEPLAY KEYBOARD PRESENTATION (0.1114)
+The black gameplay area displays plain key choices, without an on-screen
+direction pad or Enter button. Press the displayed key, or type at the
+command prompt and use the keyboard Enter key. Header and setup tools
+remain outside the active play controls. K is labeled End character and
+requires Y/N confirmation; accounts and history remain in Reconstructed.

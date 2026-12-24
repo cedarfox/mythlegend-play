@@ -47,6 +47,7 @@ async function logout(save=true){
   active=null;activeEpoch=null;if(releaseCharacter){releaseCharacter();releaseCharacter=null;}channel?.postMessage('presence');$('panel').close();render();
 }
 function button(text,fn,danger=false){const b=el('button',text);b.type='button';if(danger)b.className='danger-action';b.addEventListener('click',fn);return b;}
+function keyChoice(text,disabled=false){const n=el('span',text,'command-choice');if(disabled)n.setAttribute('aria-disabled','true');return n;}
 function panel(title){$('panel').dataset.mode='';$('panelTitle').textContent=title;$('panelBody').replaceChildren();$('panel').showModal();return $('panelBody');}
 function showText(title,text){panel(title).append(el('pre',text));}
 function showEditions(){
@@ -56,7 +57,7 @@ function showEditions(){
   const link=el('a','Play Classic 0.95');link.href='https://cedarfox.github.io/mythlegend-play/classic/';link.target='_blank';link.rel='noopener';body.append(link);
   const chooser=el('a','Return to edition selector');chooser.href='https://cedarfox.github.io/mythlegend-play/';body.append(el('p'),chooser);
 }
-async function backupWorld(){await refresh();download('MythLegend-Reconstructed-0.1113-world.json',world.snapshot());}
+async function backupWorld(){await refresh();download('MythLegend-Reconstructed-0.1114-world.json',world.snapshot());}
 function actions(parent,items){for(const [text,fn,danger=false] of items)parent.append(button(text,fn,danger));}
 function activeGame(){return active&&world.account(active).game?.p?world.game(active):null;}
 async function act(value){
@@ -88,7 +89,7 @@ function render(){
   const characterLabel=p&&p.HP>0&&!game.s.won&&!game.s.awaitDifficulty?p.Name:'';
   $('characterTitle').textContent=characterLabel?characterLabel+' · '+(world.s.setup?.name||'The Foxes Den BBS'):(world.s.setup?.name||'The Foxes Den BBS')+' · Local multiplayer';
   $('characterTitle').title=$('characterTitle').textContent;
-  document.title=(unread.length?'['+unread.length+' new] ':'')+(characterLabel?characterLabel+' — ':'')+'MythLegend Reconstructed 0.1113';
+  document.title=(unread.length?'['+unread.length+' new] ':'')+(characterLabel?characterLabel+' — ':'')+'MythLegend Reconstructed 0.1114';
   $('saveStatus').textContent=ready?(p?'Checkpoint on this device · '+p.moves+' moves left':'Local multiplayer · '+(active?a.login:'Offline ready')+' · '+world.livingCount()+'/'+MythWorld.maxLiving+' living'):'Storage unavailable';
   if(game){$('gameWindow').dataset.display=game.s.mono?'ascii':'ansi';document.body.dataset.display=game.s.mono?'ascii':'ansi';}
   if(generating){
@@ -157,28 +158,28 @@ function render(){
   $('legend').textContent=loc.type==='world'?'@ character · space plains · & forest · ~ marsh · = desert · # road · . water · ^ mountains · C city · D cave · F dragon fortress':'@ character · # wall · O door/exit · C closed door/castle · L locked door · ^ building · B keeper · | counter · i item · $ gold · < up · > down · ! active trap · T safe trap';
   $('commands').replaceChildren();$('contextActions').replaceChildren();$('movement').replaceChildren();$('market').replaceChildren();
   const fight=world.fightFor(active),mode=game.s.mode;
-  $('play').dataset.mode=fight?'combat':mode==='main'&&game.s.market&&features.shops?'trade':mode;
+  $('play').dataset.mode=fight?'combat':mode==='main'&&(game.s.innConfirm||game.s.market&&features.shops)?'trade':mode;
   if(fight){
     const other=world.account(fight.a===active?fight.b:fight.a),yourTurn=fight.turn===active;
     $('battleText').textContent='PLAYER COMBAT: '+other.game.p.Name+'\n'+(yourTurn?'Your turn.':'Waiting for '+other.game.p.Name+'.')+' Opponent statistics are available in Guild.\nRound actions: '+fight.round;
     for(const [key,text] of [['1','Attack'],['2','Flee'],['4','Zap wand'],['5','Healing potion'],['T','Thunderbolt'],['S','Shield'],['H','Heal'],['C','Confuse']]){
-      const b=button(key+') '+text,()=>act(key));b.disabled=!yourTurn;$('commands').append(b);
+      const b=keyChoice(key+') '+text,!yourTurn);$('commands').append(b);
     }
-    if(!yourTurn)$('contextActions').append(button('Check opponent / resume fight',()=>act('1')));
+    if(!yourTurn)$('contextActions').append(keyChoice('1) Check opponent / resume fight'));
     $('prompt').textContent=yourTurn?'Combat >':'Waiting >';
-  }else if(mode==='main'&&game.s.market&&features.shops){
-    $('battleText').textContent='';const view=game.marketView();$('market').append(el('pre',view.text));
-    for(const option of view.options){const b=button(option.key+') '+option.label,()=>act(option.key));b.disabled=option.disabled;$('market').append(b);}
+  }else if(mode==='main'&&(game.s.innConfirm||game.s.market&&features.shops)){
+    $('battleText').textContent='';const view=game.s.innConfirm?game.innView():game.marketView();$('market').append(el('pre',view.text));
+    for(const option of view.options){const b=keyChoice(option.key+') '+option.label,option.disabled);b.dataset.tradeKey=option.key;$('market').append(b);}
     $('prompt').textContent='Trade >';
   }else if(mode==='main'){
     $('battleText').textContent='';
-    for(const [key,text] of [['H','H)unt'],['S','S)earch Area'],['I','I)nquire'],['C','C) Info on Character'],['P','P)layers'],['U','U)se Object'],['X','X) Change Settings'],['M','M)ove'],['5','5) Rest'],['0','0) Cast'],['?','?) Help'],['Q','Q) Save/Exit'],['K','K) Suicide!'],['Y','Y) Chat Request'],['N','N)otice'],['W','W)rite Message'],['E','E) Enter / door'],['A','A) Attack player']]){
-      const b=button(game.s.expert?key:text,()=>command(key));b.dataset.command=key;$('commands').append(b);
+    for(const [key,text] of [['H','H)unt'],['S','S)earch Area'],['I','I)nquire'],['C','C) Info on Character'],['P','P)layers'],['U','U)se Object'],['X','X) Change Settings'],['M','M)ove'],['5','5) Rest'],['0','0) Cast'],['?','?) Help'],['Q','Q) Save/Exit'],['K','K) End character'],['Y','Y) Chat Request'],['N','N)otice'],['W','W)rite Message'],['E','E) Enter / door'],['A','A) Attack player']]){
+      const b=keyChoice(game.s.expert?key:text);b.dataset.command=key;$('commands').append(b);
     }
-    for(const [key,text] of [['7','NW'],['8','N'],['9','NE'],['4','W'],['6','E'],['1','SW'],['2','S'],['3','SE']])$('movement').append(button(key+' '+text,()=>act(key)));
-    if(loc.type==='dungeon')$('contextActions').append(button('D) Disarm traps',()=>act('D')));
-    if(loc.type==='inn')$('contextActions').append(button(game.paid()?'Visit paid — meals included':'Pay inn: '+world.s.config.innPrice+' gold',()=>transaction(w=>{const g=w.game(active);g.payInn();w.store(g);} )));
-    if(loc.type!=='world')$('contextActions').append(button('Find exit',()=>showText('Exit','Find O on the interior map, stand on it and press E. Stairs use < and >.')));
+
+    if(loc.type==='dungeon')$('contextActions').append(keyChoice('D) Disarm traps'));
+    if(loc.type==='inn'){const b=keyChoice(game.paid()?'R) Room paid — use 5 to rest':'R) Rent room: '+world.s.config.innPrice+' gold',game.paid());$('contextActions').append(b);}
+    if(loc.type!=='world'){const b=keyChoice('L) Find exit');$('contextActions').append(b);}
     $('prompt').textContent='>';
 
   }else {
@@ -188,10 +189,10 @@ function render(){
       $('battleText').replaceChildren();
       for(const line of view.text.split('\n')){
         const choice=view.keys.find(key=>line.startsWith(key+')'));
-        if(choice){const b=button(line,()=>act(choice));b.className='combat-choice';$('battleText').append(b);}
+        if(choice){const b=keyChoice(line);b.classList.add('combat-choice');$('battleText').append(b);}
         else $('battleText').append(document.createTextNode(line+'\n'));
       }
-    }else for(const key of view.keys)$('commands').append(button(key==='Enter'?'Return':key,()=>act(key==='Enter'?'':key)));
+    }else for(const key of view.keys)$('commands').append(keyChoice(key==='Enter'?'Return':key));
   }
   const notification=unread.length?'\n*** NEW MESSAGE FROM '+unread[unread.length-1].from+' — OPEN MESSAGES ***':'';
   const inBattle=Boolean(fight||['combat','battlecast'].includes(mode)||mode==='heal'&&game.s.healBattle);
@@ -200,7 +201,7 @@ function render(){
   const visibleLog=inBattle?(game.s.battleDisplay||game.s.log.slice(-2)).filter(line=>!/hungry.*need food/i.test(line)):(game.s.resultDisplay||game.s.log);
   $('messages').textContent=visibleLog.slice(-6).join('\n')+notification;
   $('command').placeholder=game.view().textInput?'Type then press Enter':'Command key';
-  if(!$('panel').open&&document.activeElement?.closest('#play'))$('command').focus({preventScroll:true});
+  if(!$('panel').open)$('command').focus({preventScroll:true});
 }
 // Fit the complete terminal rather than hiding the prompt below a scrollbar.
 // Keep Classic's normal size whenever it fits; smaller viewports scale uniformly.
@@ -221,10 +222,11 @@ window.addEventListener('resize',()=>requestAnimationFrame(fitTerminal));
 document.fonts.ready.then(()=>requestAnimationFrame(fitTerminal));
 function number(n){return Number.isInteger(n)?String(n):n.toFixed(1);}
 async function command(key){
-  if(activeGame()?.s.market&&world.s.config.features.shops)return act(key);
+  if(activeGame()?.s.innConfirm||activeGame()?.s.market&&world.s.config.features.shops)return act(key);
+  if(key==='L'&&activeGame()?.s.loc.type!=='world')return showText('Exit','Find O on the interior map, stand on it and press E. Stairs use < and >.');
   if(key==='?')return showText('Browser guide',MythDocs.guide);
   if(key==='X')return showCharacterSettings();
-  if(key==='M')return showText('Movement','7 NW   8 North   9 NE\n4 West 5 Rest    6 East\n1 SW   2 South  3 SE\n\nArrow keys also move. E enters a city, dungeon, building or staircase. World movement retains original level-based distance and stops at obstacles/entrances. Interior steps are one square.');
+  if(key==='M')return showText('Movement','7 NW   8 North   9 NE\n4 West 5 Rest    6 East\n1 SW   2 South  3 SE\n\nArrow keys also move. E enters a city, dungeon, building or staircase. Each keypress moves one square and uses one turn, at every level. Diagonal steps change both coordinates by one. Terrain and blocked diagonal corners still stop movement.');
   if(key==='P')return showPlayers();if(key==='W'||key==='Y'||key==='A')return showMessages();
   if(key==='N')return showNotice();return act(key);
 }
@@ -427,7 +429,7 @@ document.addEventListener('keydown',e=>{
 });
 $('logout').addEventListener('click',()=>logout());$('closePanel').addEventListener('click',()=>$('panel').close());$('panel').addEventListener('close',()=>$(active?($('creation').hidden?'command':'creationCommand'):(world?.s.setup&&!world.s.setup.complete?'startWorldSetup':'loginName')).focus({preventScroll:true}));
 $('fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('gameWindow').requestFullscreen();}catch(e){error('Use the browser full-screen command if full screen is unavailable.');}});
-$('guide').addEventListener('click',()=>showText('MythLegend Reconstructed 0.1113 — Guide',MythDocs.guide));$('license').addEventListener('click',()=>showText('License & original-author credits',MythDocs.license));
+$('guide').addEventListener('click',()=>showText('MythLegend Reconstructed 0.1114 — Guide',MythDocs.guide));$('license').addEventListener('click',()=>showText('License & original-author credits',MythDocs.license));
 $('instructions').addEventListener('click',()=>showText('Original v0.95 instructions',MythData.instructions));
 $('players').addEventListener('click',showPlayers);$('mail').addEventListener('click',showMessages);$('guild').addEventListener('click',showGuild);$('history').addEventListener('click',showHistory);$('settings').addEventListener('click',showSettings);$('refreshWorld').addEventListener('click',()=>refresh());
 $('readMail').addEventListener('click',()=>{const m=active&&world.account(active).mail[0];if(m)showReadMail(m.id);});

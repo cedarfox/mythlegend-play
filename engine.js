@@ -374,7 +374,7 @@
     command(key) {
       const p=this.s.p,s=this.s;
       const moves={'1':[-1,-1],'2':[0,-1],'3':[1,-1],'4':[-1,0],'6':[1,0],'7':[-1,1],'8':[0,1],'9':[1,1]};
-      if(moves[key]){const [dx,dy]=moves[key],distance=dx&&dy?p.Lev1+1:p.Lev1*2+1;p.X+=dx*distance;p.Y+=dy*distance;return this.day();}
+      if(moves[key]){const [dx,dy]=moves[key];p.X+=dx;p.Y+=dy;return this.day();}
       switch(key){
         case 'H':return this.hunt();case 'S':return this.search();case 'I':return this.inquire();
         case 'C':s.mode='character';return;case 'X':s.mode='settings';return;
@@ -390,7 +390,7 @@
           if(p.MANA>=0){p.MANA=Math.min(p.MAXMANA,p.MANA+p.Con);this.say('You feel mentally better!');}return this.day();
         case '?':s.expert=false;return;
         case 'Q':return this.prompt('quit',p.Lev1<1?"Characters which are at level 0 won't be saved.\nDo you still want to quit (y/n)?":'Do you really want to save and quit (y/n)?');
-        case 'K':return this.prompt('suicide','Commit suicide (y/n)?');
+        case 'K':return this.prompt('suicide','End this character permanently (y/n)?');
         case '~':p.moves-=5;return;case '@':p.moves+=5;return;
       }
       this.say('Command not understood. Please check spelling or rephrase.');
@@ -412,7 +412,7 @@
         if(!s.expert)text+='---------------------------------------------------------------------\n'+
           '    H)unt               S)earch Area\n    I)nquire            C) Info on Character\n'+
           '    P)layers            U)se Object\n    X) Change Settings  M)ove\n    5) Rest             0) Cast\n'+
-          '    ?) Help             Q) Save/Exit\n    K) Suicide!         Y) Chat Request\n    N)otice             W)rite Message\n'+
+          '    ?) Help             Q) Save/Exit\n    K) End character    Y) Chat Request\n    N)otice             W)rite Message\n'+
           (p.X===0&&p.Y===0?"    E) Enter Dragon's Lair\n":'')+'\n       Use numeric keypad numbers to move.\n';
         else text+='\n(C,H,I,K,M,N,S,P,Q,U,W,X,Y,0,1,2,3,4,5,6,7,8,9,?)';
         keys=['H','S','I','C','5','0','U','M','F','X','Q'];
