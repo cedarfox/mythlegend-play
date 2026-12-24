@@ -1,4 +1,4 @@
-/* MythLegend Reconstructed 0.1114. Copyright (c) 2026 Mark Fox / Foxware.
+/* MythLegend Reconstructed 0.1115. Copyright (c) 2026 Mark Fox / Foxware.
  * Original game copyright (c) 1989, 1990 Mark Fox / Foxware. See LICENSE.txt.
  * Pure shared-world actions: persistence/locking belong to the browser adapter. */
 (function(g){
@@ -388,7 +388,7 @@
       const p=this.s.p;if(p.moves<1){if(!this.s.enemy)this.main();this.say('No turns remain. Log out and return to start the next '+this.world.s.config.moves+'-turn session.');return false;}
       p.moves--;p.totalTurns++;p.Day++;p.fleeShield=0;
       if(p.shield){p.AC=p.ACBACK;p.shield=0;}
-      const paid=this.paid();if(!paid){const tenths=this.s.loc.type==='world'?5:1;p.Food=Math.max(0,(Math.round(p.Food*10)-tenths)/10);if(!p.Food){p.HP-=2;this.say('You are very hungry! Need food!');}}
+      const paid=this.paid();if(!paid){const tenths=this.s.loc.type==='world'?10:1;p.Food=Math.max(0,(Math.round(p.Food*10)-tenths)/10);if(!p.Food){p.HP-=2;this.say('You are very hungry! Need food!');}}
       if(p.Cloak){p.ply=0;p.MANA=Math.max(0,p.MANA-3);if(p.MANA<3){p.Cloak=0;this.say("You're out of MANA!");}}else p.ply++;
       if(p.HP<1){this.die();return false;}this.level();this.main();
       if(encounters&&this.random()<C.chance(this.world.s.config,p,this.s.loc.type,p.ply>1))this.encounter('monster');return true;

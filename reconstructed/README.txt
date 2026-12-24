@@ -1,4 +1,4 @@
-MYTHLEGEND RECONSTRUCTED 0.1114 — BROWSER EDITION
+MYTHLEGEND RECONSTRUCTED 0.1115 — BROWSER EDITION
 
 FIRST USE AND FIXED WORLD RULES (0.1109)
 Before registering players, set up the world name/operator, map seed, starting
@@ -153,7 +153,7 @@ Leave through O to end the paid stay. Returning requires a new payment.
 With PvP off, meals and safe active recovery still make inns useful.
 
 TURN COUNTERS / GUILD / HISTORY
-Food costs 0.5 per outdoor world turn and 0.1 per city/dungeon turn,
+Food costs 1 per outdoor world turn and 0.1 per city/dungeon turn,
 including shops and unpaid inns. Paid inn stays still include meals.
 Food is kept to tenths; hunger damage applies when food reaches zero.
 The food display rounds down to whole units; the fraction is still stored
@@ -767,11 +767,11 @@ specific square, or calls the traveling merchant outside a shop. B buys, S
 sells and Q returns. Choose numbered items, N/P for additional pages, then
 Y/N to confirm or cancel. I returns to the buy/sell menu from any trade view.
 Browsing, changing pages, and canceling are free. Completed trades use one
-normal turn: 0.5 food outdoors, 0.1 in cities/dungeons/shops, or included meals
+normal turn: 1 food outdoors, 0.1 in cities/dungeons/shops, or included meals
 during a paid inn stay. Traveling purchases retain their existing markup.
 
 VERSION 0.1112 — FOOD AND BBS TRADING
-Outdoor food use is 0.5 per turn; cities and dungeons use 0.1. Food rewards
+At release 0.1112, outdoor food use was 0.5 per turn; cities and dungeons use 0.1. Food rewards
 from hunting, food loot and supply searches are doubled. Shops sell 10 food
 for 5 gold and buy 10 food for 3 gold. Other sellable items return about 70%
 of shop value. I opens keyboard buy/sell menus anywhere inside shops, with
@@ -802,3 +802,8 @@ direction pad or Enter button. Press the displayed key, or type at the
 command prompt and use the keyboard Enter key. Header and setup tools
 remain outside the active play controls. K is labeled End character and
 requires Y/N confirmation; accounts and history remain in Reconstructed.
+
+VERSION 0.1115 — OUTDOOR FOOD BALANCE
+Outdoor turns consume 1 food. City and dungeon turns still consume 0.1.
+Increased hunting, monster/beast and search food rewards are retained.
+Existing saved food is preserved; no reset is needed.
