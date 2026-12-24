@@ -1,4 +1,4 @@
-MYTHLEGEND RECONSTRUCTED 0.1111 — BROWSER EDITION
+MYTHLEGEND RECONSTRUCTED 0.1112 — BROWSER EDITION
 
 FIRST USE AND FIXED WORLD RULES (0.1109)
 Before registering players, set up the world name/operator, map seed, starting
@@ -765,3 +765,11 @@ Y/N to confirm or cancel. I returns to the buy/sell menu from any trade view.
 Browsing, changing pages, and canceling are free. Completed trades use one
 normal turn: 0.5 food outdoors, 0.1 in cities/dungeons/shops, or included meals
 during a paid inn stay. Traveling purchases retain their existing markup.
+
+VERSION 0.1112 — FOOD AND BBS TRADING
+Outdoor food use is 0.5 per turn; cities and dungeons use 0.1. Food rewards
+from hunting, food loot and supply searches are doubled. Shops sell 10 food
+for 5 gold and buy 10 food for 3 gold. Other sellable items return about 70%
+of shop value. I opens keyboard buy/sell menus anywhere inside shops, with
+numbered choices and Y/N confirmation. Existing worlds upgrade safely; no
+reset is needed. Classic 0.95 remains unchanged.

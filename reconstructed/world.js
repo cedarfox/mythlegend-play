@@ -1,4 +1,4 @@
-/* MythLegend Reconstructed 0.1111. Copyright (c) 2026 Mark Fox / Foxware.
+/* MythLegend Reconstructed 0.1112. Copyright (c) 2026 Mark Fox / Foxware.
  * Original game copyright (c) 1989, 1990 Mark Fox / Foxware. See LICENSE.txt.
  * Pure shared-world actions: persistence/locking belong to the browser adapter. */
 (function(g){
