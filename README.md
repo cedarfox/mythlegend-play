@@ -12,7 +12,7 @@ The first page offers two browser editions in a BBS-style ANSI selector:
   is an author-directed reconstruction intended to resemble the later
   **MythLegend 1.0**. It uses surviving v0.95 code, map notes and the original
   author's recollections. The original 1.0 program **has not been found or
-  recovered**. The browser reconstruction currently uses build **0.1117**.
+  recovered**. The browser reconstruction currently uses build **0.1118**.
 
 **MythLegend 1.0 was registered with the Copyright Office in June 1990.**
 The reconstruction is not a recovered copy of that original program.
@@ -37,7 +37,7 @@ devices. Downloaded backups are not removed by a world reset.
 ## Offline downloads
 
 - [Classic 0.95 browser ZIP](downloads/MythLegend-0.95-Browser.zip)
-- [Reconstructed 0.1117 browser ZIP](downloads/MythLegend-Reconstructed-0.1117-Browser.zip)
+- [Reconstructed 0.1118 browser ZIP](downloads/MythLegend-Reconstructed-0.1118-Browser.zip)
 
 Extract an edition's whole ZIP and open its `index.html`. Modern Chrome and
 Edge on Windows have been tested. Linux/macOS compatibility is by design;

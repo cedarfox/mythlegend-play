@@ -1,4 +1,4 @@
-/* MythLegend Reconstructed 0.1117. Copyright (c) 2026 Mark Fox / Foxware.
+/* MythLegend Reconstructed 0.1118. Copyright (c) 2026 Mark Fox / Foxware.
  * Original game copyright (c) 1989, 1990 Mark Fox / Foxware. See LICENSE.txt.
  * Pure shared-world actions: persistence/locking belong to the browser adapter. */
 (function(g){
@@ -424,8 +424,21 @@
     awardFood(amount,message){
       const reward=amount*2,carried=this.addFood(reward);if(carried)this.say(message(carried));if(carried<reward)this.say('Food capacity: '+this.foodCapacity()+'. You cannot carry the remaining food.');
     }
+    dropPotion(){
+      const p=this.s.p,type=this.r(1,10);
+      if(type===1&&p.Str<19){p.Str++;return this.say('You found a Strength +1 potion and drink it. Strength is now '+p.Str+'.');}
+      if(type===2&&p.Stealth<18){p.Stealth++;return this.say('You found a Stealth +1 potion and drink it. Stealth is now '+p.Stealth+'.');}
+      p.potion++;this.say('You found a healing potion on the monster!');
+    }
     treasure(){
-      const e=this.s.enemy;
+      const e=this.s.enemy,p=this.s.p;
+      if(e.treasure===3){
+        this.r(1,6);const type=this.r(1,3);
+        if(type===1)this.dropPotion();
+        if(type===2){const bonus=this.r(0,2);p.Sword+=bonus;this.say(bonus?'You found a +'+bonus+' sword!':"You don't find anything on the monster.");}
+        if(type===3){p.AC--;if(p.shield)p.ACBACK--;p.armorBonus++;this.say('You found some +1 leather!');}
+        return;
+      }
       if(e.treasure===1)return this.awardFood(e.bonus+this.r(1,6),amount=>'You get '+amount+' food from the '+pretty(e.name)+'.');
       const before=this.s.p.AC;super.treasure();this.s.p.armorBonus+=Math.max(0,before-this.s.p.AC);
     }

@@ -57,7 +57,7 @@ function showEditions(){
   const link=el('a','Play Classic 0.95');link.href='https://cedarfox.github.io/mythlegend-play/classic/';link.target='_blank';link.rel='noopener';body.append(link);
   const chooser=el('a','Return to edition selector');chooser.href='https://cedarfox.github.io/mythlegend-play/';body.append(el('p'),chooser);
 }
-async function backupWorld(){await refresh();download('MythLegend-Reconstructed-0.1117-world.json',world.snapshot());}
+async function backupWorld(){await refresh();download('MythLegend-Reconstructed-0.1118-world.json',world.snapshot());}
 function actions(parent,items){for(const [text,fn,danger=false] of items)parent.append(button(text,fn,danger));}
 function activeGame(){return active&&world.account(active).game?.p?world.game(active):null;}
 async function act(value){
@@ -89,7 +89,7 @@ function render(){
   const characterLabel=p&&p.HP>0&&!game.s.won&&!game.s.awaitDifficulty?p.Name:'';
   $('characterTitle').textContent=characterLabel?characterLabel+' · '+(world.s.setup?.name||'The Foxes Den BBS'):(world.s.setup?.name||'The Foxes Den BBS')+' · Local multiplayer';
   $('characterTitle').title=$('characterTitle').textContent;
-  document.title=(unread.length?'['+unread.length+' new] ':'')+(characterLabel?characterLabel+' — ':'')+'MythLegend Reconstructed 0.1117';
+  document.title=(unread.length?'['+unread.length+' new] ':'')+(characterLabel?characterLabel+' — ':'')+'MythLegend Reconstructed 0.1118';
   $('saveStatus').textContent=ready?(p?'Checkpoint on this device · '+p.moves+' moves left':'Local multiplayer · '+(active?a.login:'Offline ready')+' · '+world.livingCount()+'/'+MythWorld.maxLiving+' living'):'Storage unavailable';
   if(game){$('gameWindow').dataset.display=game.s.mono?'ascii':'ansi';document.body.dataset.display=game.s.mono?'ascii':'ansi';}
   if(generating){
@@ -429,7 +429,7 @@ document.addEventListener('keydown',e=>{
 });
 $('logout').addEventListener('click',()=>logout());$('closePanel').addEventListener('click',()=>$('panel').close());$('panel').addEventListener('close',()=>$(active?($('creation').hidden?'command':'creationCommand'):(world?.s.setup&&!world.s.setup.complete?'startWorldSetup':'loginName')).focus({preventScroll:true}));
 $('fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('gameWindow').requestFullscreen();}catch(e){error('Use the browser full-screen command if full screen is unavailable.');}});
-$('guide').addEventListener('click',()=>showText('MythLegend Reconstructed 0.1117 — Guide',MythDocs.guide));$('license').addEventListener('click',()=>showText('License & original-author credits',MythDocs.license));
+$('guide').addEventListener('click',()=>showText('MythLegend Reconstructed 0.1118 — Guide',MythDocs.guide));$('license').addEventListener('click',()=>showText('License & original-author credits',MythDocs.license));
 $('instructions').addEventListener('click',()=>showText('Original v0.95 instructions',MythData.instructions));
 $('players').addEventListener('click',showPlayers);$('mail').addEventListener('click',showMessages);$('guild').addEventListener('click',showGuild);$('history').addEventListener('click',showHistory);$('settings').addEventListener('click',showSettings);$('refreshWorld').addEventListener('click',()=>refresh());
 $('readMail').addEventListener('click',()=>{const m=active&&world.account(active).mail[0];if(m)showReadMail(m.id);});

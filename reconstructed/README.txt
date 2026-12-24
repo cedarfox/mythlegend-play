@@ -1,4 +1,4 @@
-MYTHLEGEND RECONSTRUCTED 0.1117 — BROWSER EDITION
+MYTHLEGEND RECONSTRUCTED 0.1118 — BROWSER EDITION
 
 FIRST USE AND FIXED WORLD RULES (0.1109)
 Before registering players, set up the world name/operator, map seed, starting
@@ -834,3 +834,13 @@ Rewards fill remaining room; excess is left behind. A food pack must fit
 in full before you are charged. Character info (C) shows the capacity.
 Existing food above the cap is retained, but no more can be acquired until
 there is room. A Strength increase raises capacity immediately.
+
+VERSION 0.1118 — STAT POTION DROPS
+Monsters with item treasure can now drop Strength +1 or Stealth +1 potions.
+The item roll still chooses potion, sword or armor with equal chances.
+Within a potion result: 10% Strength, 10% Stealth, 80% healing. Strength
+and Stealth drops are consumed immediately for a permanent point, capped
+at Strength 19 and Stealth 18. A capped stat result gives a healing potion
+to carry instead. Healing potions remain stored for later use.
+Strength drops immediately increase food capacity. Existing saves work
+without a reset. Beast food rewards and gold reward rules are unchanged.
