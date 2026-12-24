@@ -1,4 +1,4 @@
-MYTHLEGEND RECONSTRUCTED 0.1116 — BROWSER EDITION
+MYTHLEGEND RECONSTRUCTED 0.1117 — BROWSER EDITION
 
 FIRST USE AND FIXED WORLD RULES (0.1109)
 Before registering players, set up the world name/operator, map seed, starting
@@ -826,3 +826,11 @@ OUTDOOR ROADS (0.1116)
 Outdoor # roads halve your normal random monster encounter chance after
 Stealth is considered. Hunting, city/dungeon rates and PvP are unchanged.
 For example, a 62.5% wilderness chance becomes 31.25% on a road.
+
+VERSION 0.1117 — STRENGTH-BASED FOOD CAPACITY
+Food capacity is 100 + (Strength × 10): Strength 18 allows 280 food.
+Hunting, searches, food loot, purchases and PvP loot use this capacity.
+Rewards fill remaining room; excess is left behind. A food pack must fit
+in full before you are charged. Character info (C) shows the capacity.
+Existing food above the cap is retained, but no more can be acquired until
+there is room. A Strength increase raises capacity immediately.

@@ -1,4 +1,4 @@
-/* MythLegend Reconstructed 0.1116. Copyright (c) 2026 Mark Fox / Foxware.
+/* MythLegend Reconstructed 0.1117. Copyright (c) 2026 Mark Fox / Foxware.
  * Original game copyright (c) 1989, 1990 Mark Fox / Foxware. See LICENSE.txt.
  * Pure shared-world actions: persistence/locking belong to the browser adapter. */
 (function(g){
@@ -362,7 +362,8 @@
     }
     loot(winner,loser){
       const p=winner.s.p,q=loser.s.p;
-      for(const key of ['Gold','Food','Wand','potion','keys','ropes']){p[key]+=q[key];q[key]=0;}
+      const food=q.Food,carried=winner.addFood(food);q.Food=0;if(carried<food)winner.say('You leave '+Math.round((food-carried)*10)/10+' food behind; food capacity is '+winner.foodCapacity()+'.');
+      for(const key of ['Gold','Wand','potion','keys','ropes']){p[key]+=q[key];q[key]=0;}
       p.Sword+=q.Sword;q.Sword=0;p.AC-=q.armorBonus;if(p.shield)p.ACBACK-=q.armorBonus;p.armorBonus+=q.armorBonus;q.AC+=q.armorBonus;if(q.shield)q.ACBACK+=q.armorBonus;q.armorBonus=0;
     }
     relocateAndRest(id){
@@ -394,6 +395,7 @@
       if(this.s.p)v.text=v.text.replace('Food: '+this.s.p.Food,'Food: '+Math.floor(this.s.p.Food));
       if(this.s.mode==='ended'){v.text+='\nQ) Save / Exit';v.keys=[...v.keys,'Q'];}
       if(this.s.p&&['roll','character'].includes(this.s.mode))v.text=v.text.replace('Armor Class:', 'Stealth: '+this.s.p.Stealth+'\nArmor Class:');
+      if(this.s.mode==='character')v.text+='\nFood capacity: '+this.foodCapacity()+' (100 + Strength × 10)';
       if(this.s.mode==='character'&&this.world.s.config.features.armorDamageReduction)v.text+='\nArmor damage reduction: '+this.s.p.armorBonus+' (physical hits; at least 1 damage)';
       return v;
     }
@@ -417,8 +419,10 @@
     paid(){return this.world.s.config.features.inns&&this.s.loc?.type==='inn'&&this.s.paidInn===this.s.loc.area;}
     recover(){const p=this.s.p;p.HP=Math.min(p.MAXHP,p.HP+p.Con);if(p.MANA>=0)p.MANA=Math.min(p.MAXMANA,p.MANA+p.Con);}
     recordGuild(){} // Living Guild and historical records belong to the shared world.
+    foodCapacity(){return 100+this.s.p.Str*10;}
+    addFood(amount){const p=this.s.p,room=Math.max(0,Math.round((this.foodCapacity()-p.Food)*10)/10),carried=Math.min(room,amount);p.Food=Math.round((p.Food+carried)*10)/10;return carried;}
     awardFood(amount,message){
-      const reward=amount*2;this.s.p.Food=Math.round((this.s.p.Food+reward)*10)/10;this.say(message(reward));
+      const reward=amount*2,carried=this.addFood(reward);if(carried)this.say(message(carried));if(carried<reward)this.say('Food capacity: '+this.foodCapacity()+'. You cannot carry the remaining food.');
     }
     treasure(){
       const e=this.s.enemy;
@@ -427,7 +431,7 @@
     }
     hunt(){
       const p=this.s.p;
-      if(p.Food>99)return this.say("You can't carry anymore food!");
+      if(p.Food>=this.foodCapacity())return this.say('You cannot carry more food. Capacity: '+this.foodCapacity()+' (100 + Strength × 10).');
       const n=this.r(1,6),difficulty=this.r(5,19)+this.r(5,19)+this.r(5,19),food=this.r(1,6)+p.Lev1;
       if(n<3)return this.encounter('beast');
       if(n===3)this.say("You don't find any game!");
@@ -687,10 +691,11 @@
       if(item.kind==='armor'&&p.armorBonus>=item.amount)throw Error('Your purchased armor is already as strong.');
       if(item.kind==='stealth'&&p.Stealth>=18)throw Error('Your Stealth is already at its maximum of 18.');
       if(item.kind==='strength'&&p.Str>=19)throw Error('Your Strength is already at its maximum of 19.');
+      if(item.kind==='food'&&p.Food+item.amount>this.foodCapacity())throw Error('Food capacity: '+this.foodCapacity()+'. You can carry only '+Math.max(0,Math.round((this.foodCapacity()-p.Food)*10)/10)+' more food; this pack contains '+item.amount+'.');
       p.Gold-=price;
       if(item.kind==='strength')p.Str=Math.min(19,p.Str+item.amount);
       if(item.kind==='stealth')p.Stealth=Math.min(18,p.Stealth+item.amount);
-      if(item.kind==='food')p.Food+=item.amount;if(item.kind==='key')p.keys+=item.amount;if(item.kind==='rope')p.ropes+=item.amount;
+      if(item.kind==='food')this.addFood(item.amount);if(item.kind==='key')p.keys+=item.amount;if(item.kind==='rope')p.ropes+=item.amount;
       if(item.kind==='wand')p.Wand+=item.amount;if(item.kind==='potion')p.potion+=item.amount;if(item.kind==='skill')p.THAC0-=item.amount;
       if(item.kind==='sword')p.Sword=item.amount;
       if(item.kind==='armor'){p.AC-=item.amount-p.armorBonus;p.armorBonus=item.amount;}
