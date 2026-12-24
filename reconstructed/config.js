@@ -18,6 +18,7 @@
       {id:'potion',name:'Healing potion',kind:'potion',amount:1,price:70,shop:'magical'},
       {id:'wand',name:'Single-use magical wand',kind:'wand',amount:1,price:400,shop:'magical'},
       {id:'stealth-potion',name:'Stealth potion +1',kind:'stealth',amount:1,price:500,shop:'magical'},
+      {id:'strength-potion',name:'Strength potion +1',kind:'strength',amount:1,price:500,shop:'magical'},
       {id:'skill',name:'Fighting-skill potion',kind:'skill',amount:1,price:250,shop:'magical'},
       ...[100,300,600,950,1350,1900,3200].map((price,i)=>({id:'sword'+(i+1),name:'Sword +'+(i+1),kind:'sword',amount:i+1,price,shop:'blacksmith'})),
       {id:'armor1',name:'Enchanted leather armor +1',kind:'armor',amount:1,price:150,shop:'blacksmith'},
@@ -47,7 +48,7 @@
     }
     if(!Array.isArray(c.items)||c.items.length<1||c.items.length>200)throw Error('Shop list needs 1–200 items.');
     const ids=new Set();for(const item of c.items){
-      if(!item||typeof item.id!=='string'||!/^[a-zA-Z0-9_-]{1,30}$/.test(item.id)||ids.has(item.id)||typeof item.name!=='string'||!item.name.trim()||item.name.length>70||!['food','key','rope','potion','wand','skill','sword','armor','stealth'].includes(item.kind)||!['general','magical','blacksmith'].includes(item.shop)||!Number.isSafeInteger(item.price)||item.price<1||item.price>1000000000||!Number.isSafeInteger(item.amount)||item.amount<1||item.amount>1000)throw Error('Invalid or duplicate shop item.');ids.add(item.id);
+      if(!item||typeof item.id!=='string'||!/^[a-zA-Z0-9_-]{1,30}$/.test(item.id)||ids.has(item.id)||typeof item.name!=='string'||!item.name.trim()||item.name.length>70||!['food','key','rope','potion','wand','skill','sword','armor','stealth','strength'].includes(item.kind)||!['general','magical','blacksmith'].includes(item.shop)||!Number.isSafeInteger(item.price)||item.price<1||item.price>1000000000||!Number.isSafeInteger(item.amount)||item.amount<1||item.amount>1000)throw Error('Invalid or duplicate shop item.');ids.add(item.id);
     }
     return c;
   }

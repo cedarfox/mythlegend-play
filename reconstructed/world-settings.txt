@@ -91,6 +91,7 @@ rope rope 1 25 general Rope
 potion potion 1 70 magical Healing potion
 wand wand 1 400 magical Single-use magical wand
 stealth-potion stealth 1 500 magical Stealth potion +1
+strength-potion strength 1 500 magical Strength potion +1
 skill skill 1 250 magical Fighting-skill potion
 sword1 sword 1 100 blacksmith Sword +1
 sword2 sword 2 300 blacksmith Sword +2

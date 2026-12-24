@@ -57,7 +57,7 @@ function showEditions(){
   const link=el('a','Play Classic 0.95');link.href='https://cedarfox.github.io/mythlegend-play/classic/';link.target='_blank';link.rel='noopener';body.append(link);
   const chooser=el('a','Return to edition selector');chooser.href='https://cedarfox.github.io/mythlegend-play/';body.append(el('p'),chooser);
 }
-async function backupWorld(){await refresh();download('MythLegend-Reconstructed-0.1115-world.json',world.snapshot());}
+async function backupWorld(){await refresh();download('MythLegend-Reconstructed-0.1116-world.json',world.snapshot());}
 function actions(parent,items){for(const [text,fn,danger=false] of items)parent.append(button(text,fn,danger));}
 function activeGame(){return active&&world.account(active).game?.p?world.game(active):null;}
 async function act(value){
@@ -89,7 +89,7 @@ function render(){
   const characterLabel=p&&p.HP>0&&!game.s.won&&!game.s.awaitDifficulty?p.Name:'';
   $('characterTitle').textContent=characterLabel?characterLabel+' · '+(world.s.setup?.name||'The Foxes Den BBS'):(world.s.setup?.name||'The Foxes Den BBS')+' · Local multiplayer';
   $('characterTitle').title=$('characterTitle').textContent;
-  document.title=(unread.length?'['+unread.length+' new] ':'')+(characterLabel?characterLabel+' — ':'')+'MythLegend Reconstructed 0.1115';
+  document.title=(unread.length?'['+unread.length+' new] ':'')+(characterLabel?characterLabel+' — ':'')+'MythLegend Reconstructed 0.1116';
   $('saveStatus').textContent=ready?(p?'Checkpoint on this device · '+p.moves+' moves left':'Local multiplayer · '+(active?a.login:'Offline ready')+' · '+world.livingCount()+'/'+MythWorld.maxLiving+' living'):'Storage unavailable';
   if(game){$('gameWindow').dataset.display=game.s.mono?'ascii':'ansi';document.body.dataset.display=game.s.mono?'ascii':'ansi';}
   if(generating){
@@ -343,7 +343,7 @@ function showSettings(){
     const details=el('details'),summary=el('summary',label+' — editable text file');details.append(summary,el('p','name HP AC hit damage XP treasure bonus level die minX minY (one creature per line)'));
     const input=el('textarea');input.rows=8;input.value=MythConfig.format(world.s.config[key]);input.setAttribute('aria-label',label);lists[key]=input;details.append(input);textFileControls(details,input,key+'.txt');form.append(details);
   }
-  const items=el('textarea');items.rows=12;items.value=MythConfig.formatItems(world.s.config.items);items.setAttribute('aria-label','Shop and Inquire item list');const details=el('details');details.append(el('summary','Shop / Inquire items — editable text file'),el('p','One item per line: id kind amount price shop name. The name may contain spaces. Kinds: food, key, rope, potion, wand, skill, sword, armor, stealth. Shops: general, magical, blacksmith. Shop price is the base; Inquire adds its markup.'),items);textFileControls(details,items,'shop-items.txt');form.append(details);
+  const items=el('textarea');items.rows=12;items.value=MythConfig.formatItems(world.s.config.items);items.setAttribute('aria-label','Shop and Inquire item list');const details=el('details');details.append(el('summary','Shop / Inquire items — editable text file'),el('p','One item per line: id kind amount price shop name. The name may contain spaces. Kinds: food, key, rope, potion, wand, skill, sword, armor, stealth, strength. Shops: general, magical, blacksmith. Shop price is the base; Inquire adds its markup.'),items);textFileControls(details,items,'shop-items.txt');form.append(details);
   const status=el('p',undefined,'panel-error'),save=el('button',initial?'Create world and lock settings':'Save world settings');save.type='submit';form.append(status,save);
   form.addEventListener('submit',async event=>{event.preventDefault();try{const config=MythConfig.copy(world.s.config);for(const [k,v] of Object.entries(fields))config[k]=Number(v.value);for(const [k,v] of Object.entries(featureFields))config.features[k]=v.checked;for(const [k,v] of Object.entries(lists))config[k]=MythConfig.parse(v.value);config.items=MythConfig.parseItems(items.value);MythConfig.validate(config);await transaction(w=>{if(initial)w.completeSetup(config,{name:worldFields.name.value,operator:worldFields.operator.value,seed:worldFields.seed.value.trim()||undefined});else{if(w.s.fights.length)throw Error('Finish player fights before changing world rules.');w.configure(config);}});if(!$('error').textContent){$('panel').close();}else status.textContent=$('error').textContent;}catch(e){status.textContent=e.message;}});
   if(locked){const lockedFields=el('fieldset');lockedFields.disabled=true;lockedFields.append(...form.children);form.replaceChildren(lockedFields);save.textContent='Settings locked for this world';}
@@ -429,7 +429,7 @@ document.addEventListener('keydown',e=>{
 });
 $('logout').addEventListener('click',()=>logout());$('closePanel').addEventListener('click',()=>$('panel').close());$('panel').addEventListener('close',()=>$(active?($('creation').hidden?'command':'creationCommand'):(world?.s.setup&&!world.s.setup.complete?'startWorldSetup':'loginName')).focus({preventScroll:true}));
 $('fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('gameWindow').requestFullscreen();}catch(e){error('Use the browser full-screen command if full screen is unavailable.');}});
-$('guide').addEventListener('click',()=>showText('MythLegend Reconstructed 0.1115 — Guide',MythDocs.guide));$('license').addEventListener('click',()=>showText('License & original-author credits',MythDocs.license));
+$('guide').addEventListener('click',()=>showText('MythLegend Reconstructed 0.1116 — Guide',MythDocs.guide));$('license').addEventListener('click',()=>showText('License & original-author credits',MythDocs.license));
 $('instructions').addEventListener('click',()=>showText('Original v0.95 instructions',MythData.instructions));
 $('players').addEventListener('click',showPlayers);$('mail').addEventListener('click',showMessages);$('guild').addEventListener('click',showGuild);$('history').addEventListener('click',showHistory);$('settings').addEventListener('click',showSettings);$('refreshWorld').addEventListener('click',()=>refresh());
 $('readMail').addEventListener('click',()=>{const m=active&&world.account(active).mail[0];if(m)showReadMail(m.id);});

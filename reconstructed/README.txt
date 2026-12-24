@@ -1,4 +1,4 @@
-MYTHLEGEND RECONSTRUCTED 0.1115 — BROWSER EDITION
+MYTHLEGEND RECONSTRUCTED 0.1116 — BROWSER EDITION
 
 FIRST USE AND FIXED WORLD RULES (0.1109)
 Before registering players, set up the world name/operator, map seed, starting
@@ -326,7 +326,7 @@ The first five columns are space-separated tokens. Everything after the
 shop column is the displayed name, which may contain spaces. IDs must be
 unique and use letters, numbers, hyphens or underscores. Amount and price
 are positive whole numbers. Kinds: food, key, rope, potion, wand, skill,
-sword, armor, stealth. Shops: general, magical, blacksmith. Price is the shop price;
+sword, armor, stealth, strength. Shops: general, magical, blacksmith. Price is the shop price;
 Inquire adds its configured markup. Shop files allow # comment lines.
 
 Each creature list and the shop list has an Export .txt button and a Load
@@ -397,8 +397,8 @@ to off, and changing it with existing characters marks records Custom.
 Classic 0.95 retains its original combat rules.
 
 STEALTH POTION
-Magical shops sell Stealth potion +1 for 500 gold by default. Traveling
-Inquire adds its rolled markup (default 10–40% -> 550–700 gold). It is consumed when
+Magical shops sell Stealth potion +1 for 500–700 gold by default. Traveling
+Inquire uses its stat-potion markup (10–50% -> 550–750 gold). It is consumed when
 purchased, like the fighting-skill potion, and permanently adds 1 Stealth,
 up to 18. At maximum Stealth the purchase is refused without gold or turn
 cost. A successful purchase costs the normal purchase turn. Price and stock
@@ -528,7 +528,7 @@ CURRENT DECISIONS
 Stealth rolls 3..15 before racial bonuses, maximum 18. The optional +1 every
 three levels and armor damage reduction default OFF for fresh worlds.
 Existing saved world choices are preserved. The +1
-Stealth potion is 500 shop gold; Inquire quotes are 10–40% above shop prices
+Stealth potion is 500–700 shop gold; Inquire stat-potion quotes use a 10–50% markup on the base price
 by default. Challenge ratings use accepted post-bonus stats and award no XP
 bonus. Further attribute training/skill XP remains discussion only. Starting
 bounds now default to -30..+10 on both axes (see the 0.1106 update).
@@ -807,3 +807,22 @@ VERSION 0.1115 — OUTDOOR FOOD BALANCE
 Outdoor turns consume 1 food. City and dungeon turns still consume 0.1.
 Increased hunting, monster/beast and search food rewards are retained.
 Existing saved food is preserved; no reset is needed.
+
+VERSION 0.1116 — STRENGTH POTION
+Magical shops sell Strength potion +1 for 500–700 gold. Traveling Inquire
+uses a random 10–50% markup on the 500-gold base: 550–750 gold. It is consumed on purchase and permanently adds 1
+Strength, up to 19. At 19 the purchase is refused without charging gold
+or a turn. It is not a stored healing potion or an item to resell.
+Existing worlds receive the catalog row once; custom rows are retained.
+Shop row: strength-potion strength 1 500 magical Strength potion +1
+
+Strength and Stealth potions each receive an independent price roll. Shop
+prices are 500 + a random whole number from 0 through 200. Prices remain
+fixed through browsing, confirmation and reload for the same shop visit;
+leaving and returning rolls new prices. Inquire rolls each potion markup
+from 10 through 50 percent. Other Inquire items keep the world markup rules.
+
+OUTDOOR ROADS (0.1116)
+Outdoor # roads halve your normal random monster encounter chance after
+Stealth is considered. Hunting, city/dungeon rates and PvP are unchanged.
+For example, a 62.5% wilderness chance becomes 31.25% on a road.
