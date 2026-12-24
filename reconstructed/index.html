@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>MythLegend Reconstructed 0.1111 — Browser Edition</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="classic/presentation.css"><link rel="stylesheet" href="layout.css?v=0.1111">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>MythLegend Reconstructed 0.1111 — Browser Edition</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="classic/presentation.css"><link rel="stylesheet" href="layout.css?v=food-1">
 <link rel="icon" href="assets/mythlegend.ico" sizes="any"><link rel="apple-touch-icon" href="assets/mythlegend-icon.png"></head>
 <body><main id="gameWindow" data-display="ansi">
   <header><span class="window-mark" aria-hidden="true">▣</span><h1>MythLegend Reconstructed 0.1111 <span class="title-copyright" title="Browser reconstruction © 2026 Mark Fox / Foxware">· © 2026 Foxware</span></h1><span class="edition" id="characterTitle">The Foxes Den BBS · Local multiplayer</span><div class="display"><button id="ascii" aria-pressed="false">ASCII</button><button id="ansi" aria-pressed="true">ANSI</button><button id="fullscreen" aria-label="Toggle full screen">↗</button></div></header>
@@ -17,8 +17,8 @@ They will be locked when the world is created.</pre><p><button id="startWorldSet
   <section id="play" hidden>
     <section id="mailNotice" hidden aria-label="Waiting character message"><pre id="mailNoticeText"></pre><button id="readMail">Read / Reply / Delete</button></section>
     <div id="stats" aria-label="Your character statistics"></div>
-    <div class="layout"><div><div id="map" role="img" aria-label="17 by 17 map"><div id="terrain" aria-hidden="true"></div><span id="self" aria-hidden="true">@</span></div><div class="map-caption" id="mapCaption">17 × 17 · @ stays centered</div></div><div class="command-side"><pre id="battleText"></pre><div id="commands" aria-label="Game commands"></div><div id="contextActions"></div><pre id="messages" role="status" aria-live="polite"></pre></div></div>
-    <div id="description"></div><div id="market"></div>
+    <div class="layout"><div><div id="map" role="img" aria-label="17 by 17 map"><div id="terrain" aria-hidden="true"></div><span id="self" aria-hidden="true">@</span></div><div class="map-caption" id="mapCaption">17 × 17 · @ stays centered</div></div><div class="command-side"><pre id="battleText"></pre><div id="commands" aria-label="Game commands"></div><div id="market" aria-label="Trading options"></div><div id="contextActions"></div><pre id="messages" role="status" aria-live="polite"></pre></div></div>
+    <div id="description"></div>
     <form id="commandForm" autocomplete="off"><label id="prompt" for="command">&gt;</label><input id="command" maxlength="60" spellcheck="false" aria-label="Game command"><button type="submit">Enter</button></form>
     <div id="movement" aria-label="Movement buttons"></div><p class="legend" id="legend"></p>
   </section>
@@ -26,5 +26,5 @@ They will be locked when the world is created.</pre><p><button id="startWorldSet
 </main>
 <dialog id="panel"><div class="panel-top"><h2 id="panelTitle"></h2><button id="closePanel">Close ×</button></div><div id="panelBody"></div></dialog>
 <input id="restoreFile" type="file" accept=".json,application/json" hidden>
-<script src="local-data.js" data-game="mythlegend"></script><script src="classic/original-data.js"></script><script src="classic/settings.js"></script><script src="classic/engine.js"></script><script src="maps.js"></script><script src="player-color-data.js"></script><script src="config.js"></script><script src="rating-data.js"></script><script src="character-rating.js"></script><script src="world.js?v=0.1111"></script><script src="documents.js"></script><script src="color-picker.js"></script><script src="app.js?v=0.1111"></script>
+<script src="local-data.js" data-game="mythlegend"></script><script src="classic/original-data.js"></script><script src="classic/settings.js"></script><script src="classic/engine.js"></script><script src="maps.js"></script><script src="player-color-data.js"></script><script src="config.js?v=food-1"></script><script src="rating-data.js"></script><script src="character-rating.js"></script><script src="world.js?v=food-1"></script><script src="documents.js?v=food-1"></script><script src="color-picker.js"></script><script src="app.js?v=food-1"></script>
 </body></html>

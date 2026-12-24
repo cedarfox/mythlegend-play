@@ -12,7 +12,7 @@
     cityMonsters:[row('Rat',1,7,20,-4,400),row('Raccoon',2,7,20,-3,450),row('Monkey',2,6,20,-3,500),{...copy(D.beasts[0]),treasure:0,bonus:0},row('Bandit',4,5,19,0,1500)],
     dungeonMonsters:copy(D.monsters.filter(r=>['Kobold','Goblin','Orc','Ogre','Novice_Rogue','Novice_Mage','Floating_Eye','Troll','Stone_Giant','Mage'].includes(r.name))),
     items:[
-      {id:'food',name:'Five days of food',kind:'food',amount:5,price:10,shop:'general'},
+      {id:'food',name:'10 food',kind:'food',amount:10,price:5,shop:'general'},
       {id:'key',name:'Dungeon key',kind:'key',amount:1,price:15,shop:'general'},
       {id:'rope',name:'Rope',kind:'rope',amount:1,price:25,shop:'general'},
       {id:'potion',name:'Healing potion',kind:'potion',amount:1,price:70,shop:'magical'},

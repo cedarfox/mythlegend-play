@@ -142,7 +142,7 @@ function render(){
   $('stats').textContent=`You are at sector (${p.X},${p.Y})\n`+
     `  Hit Points: ${number(p.HP)}(${p.MAXHP})  Armor Class: ${p.AC}`+(p.MANA<0?'':`  Mana: ${number(p.MANA)}`)+'\n'+
     `  Str: ${p.Str} Int: ${p.Int} Wis: ${p.Wis} Con: ${p.Con} Dex: ${p.Dex} Chr: ${p.Chr} Stealth: ${p.Stealth}\n`+
-    `  Gold: ${p.Gold}  Day: ${p.Day}  Level: ${p.Lev1}  XP: ${p.Exp1}  Food: ${p.Food}\n`+
+    `  Gold: ${p.Gold}  Day: ${p.Day}  Level: ${p.Lev1}  XP: ${p.Exp1}  Food: ${number(p.Food)}\n`+
     `  ${p.Name} · ${p.difficulty}${p.custom?' / Custom':''} · Total turns: ${p.totalTurns} · Combat rounds: ${p.combatRounds}`;
   const loc=game.s.loc,map=world.map(game),near=world.nearby(active),terrain=$('terrain');terrain.replaceChildren();terrain.dataset.interior=String(loc.type!=='world');terrain.dataset.mapType=loc.type;
   const others=world.s.players.filter(v=>v.id!==active&&v.game?.p?.HP>0&&!v.game.won&&v.game.mode!=='roll'&&v.game.loc.area===loc.area);
@@ -157,7 +157,7 @@ function render(){
   $('legend').textContent=loc.type==='world'?'@ character · space plains · & forest · ~ marsh · = desert · # road · . water · ^ mountains · C city · D cave · F dragon fortress':'@ character · # wall · O door/exit · C closed door/castle · L locked door · ^ building · B keeper · | counter · i item · $ gold · < up · > down · ! active trap · T safe trap';
   $('commands').replaceChildren();$('contextActions').replaceChildren();$('movement').replaceChildren();$('market').replaceChildren();
   const fight=world.fightFor(active),mode=game.s.mode;
-  $('play').dataset.mode=fight?'combat':mode;
+  $('play').dataset.mode=fight?'combat':mode==='main'&&game.s.market&&features.shops?'trade':mode;
   if(fight){
     const other=world.account(fight.a===active?fight.b:fight.a),yourTurn=fight.turn===active;
     $('battleText').textContent='PLAYER COMBAT: '+other.game.p.Name+'\n'+(yourTurn?'Your turn.':'Waiting for '+other.game.p.Name+'.')+' Opponent statistics are available in Guild.\nRound actions: '+fight.round;
@@ -166,6 +166,10 @@ function render(){
     }
     if(!yourTurn)$('contextActions').append(button('Check opponent / resume fight',()=>act('1')));
     $('prompt').textContent=yourTurn?'Combat >':'Waiting >';
+  }else if(mode==='main'&&game.s.market&&features.shops){
+    $('battleText').textContent='';const view=game.marketView();$('market').append(el('pre',view.text));
+    for(const option of view.options){const b=button(option.key+') '+option.label,()=>act(option.key));b.disabled=option.disabled;$('market').append(b);}
+    $('prompt').textContent='Trade >';
   }else if(mode==='main'){
     $('battleText').textContent='';
     for(const [key,text] of [['H','H)unt'],['S','S)earch Area'],['I','I)nquire'],['C','C) Info on Character'],['P','P)layers'],['U','U)se Object'],['X','X) Change Settings'],['M','M)ove'],['5','5) Rest'],['0','0) Cast'],['?','?) Help'],['Q','Q) Save/Exit'],['K','K) Suicide!'],['Y','Y) Chat Request'],['N','N)otice'],['W','W)rite Message'],['E','E) Enter / door'],['A','A) Attack player']]){
@@ -176,13 +180,7 @@ function render(){
     if(loc.type==='inn')$('contextActions').append(button(game.paid()?'Visit paid — meals included':'Pay inn: '+world.s.config.innPrice+' gold',()=>transaction(w=>{const g=w.game(active);g.payInn();w.store(g);} )));
     if(loc.type!=='world')$('contextActions').append(button('Find exit',()=>showText('Exit','Find O on the interior map, stand on it and press E. Stairs use < and >.')));
     $('prompt').textContent='>';
-    if(game.s.market&&features.shops){
-      const heading=game.s.market==='inquire'?'Traveling Inquire offers (shop price + '+world.s.config.inquireMarkupMin+'–'+world.s.config.inquireMarkupMax+'%; prices fixed for this offer)':'Shop inventory';$('market').append(el('p',heading));
-      for(const item of world.s.config.items.filter(i=>game.s.market==='inquire'||i.shop===game.s.market)){
-        const price=game.priceFor(item);$('market').append(button(item.name+' — '+price+' gold',()=>transaction(w=>{const g=w.game(active);g.buy(item.id);w.store(g);} )));
-      }
-      $('market').append(button('Close offers',()=>transaction(w=>{w.account(active).game.market=null;delete w.account(active).game.inquireOffer;})));
-    }
+
   }else {
     const view=game.view();$('battleText').textContent=view.text+(mode==='character'?`\nKeys: ${p.keys}  Rope: ${p.ropes}  Transferable armor bonus: ${p.armorBonus}\nTotal turns: ${p.totalTurns}  Turns left: ${p.moves}  Combat rounds: ${p.combatRounds}`:'');$('prompt').textContent=view.prompt;
     if(['combat','battlecast'].includes(mode)){
@@ -223,6 +221,7 @@ window.addEventListener('resize',()=>requestAnimationFrame(fitTerminal));
 document.fonts.ready.then(()=>requestAnimationFrame(fitTerminal));
 function number(n){return Number.isInteger(n)?String(n):n.toFixed(1);}
 async function command(key){
+  if(activeGame()?.s.market&&world.s.config.features.shops)return act(key);
   if(key==='?')return showText('Browser guide',MythDocs.guide);
   if(key==='X')return showCharacterSettings();
   if(key==='M')return showText('Movement','7 NW   8 North   9 NE\n4 West 5 Rest    6 East\n1 SW   2 South  3 SE\n\nArrow keys also move. E enters a city, dungeon, building or staircase. World movement retains original level-based distance and stops at obstacles/entrances. Interior steps are one square.');

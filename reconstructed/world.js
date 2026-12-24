@@ -16,7 +16,7 @@
     constructor(data,random=Math.random,options={}){
       this.random=random;this.online=new Set();
       const seed=data?null:options.seed||World.randomSeed();
-      this.s=data?World.validate(data):{format:'foxware.mythlegend.reconstructed',version:2,sessionEpoch:World.randomSeed(),colorRevision:1,realmRevision:1,catalogRevision:1,revision:0,seed,config:clone(C.defaults),map:M.generate(seed),players:[],changes:{},fights:[],nextId:1,notice:'Welcome to the Foxes Den.',custom:false};
+      this.s=data?World.validate(data):{format:'foxware.mythlegend.reconstructed',version:2,sessionEpoch:World.randomSeed(),colorRevision:1,realmRevision:1,catalogRevision:1,foodRevision:1,revision:0,seed,config:clone(C.defaults),map:M.generate(seed),players:[],changes:{},fights:[],nextId:1,notice:'Welcome to the Foxes Den.',custom:false};
       this.s.config=C.validate(this.s.config);
       if(options.manageSetup&&!this.s.setup)this.s.setup={complete:Boolean(data),locked:Boolean(data),id:World.randomSeed(),name:'The Foxes Den BBS',operator:'Mark Fox',createdAt:new Date().toISOString()};
       if(this.s.setup)this.s.version=3;
@@ -58,6 +58,14 @@
         }
         this.s.catalogRevision=1;
       }
+      if(this.s.foodRevision===undefined){
+        const item=this.s.config.items.find(i=>i.id==='food');
+        if(item&&item.name==='Five days of food'&&item.kind==='food'&&item.amount===5&&item.price===10&&item.shop==='general'){
+          Object.assign(item,clone(C.defaults.items.find(i=>i.id==='food')));
+          for(const a of this.s.players)if(a.game?.market==='inquire'){a.game.market=null;delete a.game.inquireOffer;delete a.game.tradeMode;delete a.game.tradePage;delete a.game.tradeItem;}
+        }
+        this.s.foodRevision=1;
+      }
       for(const a of this.s.players)if(a.game?.p){
         const p=a.game.p;p.characterId=p.characterId||'legacy-'+a.id+'-'+a.history.length;
         if(a.game.market==='inquire'&&!a.game.inquireOffer)a.game.market=null;
@@ -78,6 +86,7 @@
       if(s.terrainRevision!==undefined&&s.terrainRevision!==1||s.startAreaRevision!==undefined&&s.startAreaRevision!==1)throw Error('Invalid map or starting-area revision.');
       if(s.sessionEpoch!==undefined&&(typeof s.sessionEpoch!=='string'||!/^[A-Za-z0-9_-]{1,100}$/.test(s.sessionEpoch)))throw Error('Invalid world session epoch.');
       if(s.catalogRevision!==undefined&&s.catalogRevision!==1)throw Error('Invalid catalog revision.');
+      if(s.foodRevision!==undefined&&s.foodRevision!==1)throw Error('Invalid food revision.');
       if(s.realmRevision!==undefined&&s.realmRevision!==1)throw Error('Invalid world migration revision.');
       C.validate(s.config);M.validate(s.map);const ids=new Set(),logins=new Set();
       for(const a of s.players){
@@ -98,6 +107,8 @@
       if(p.ruleProfile!==undefined&&!World.validRuleProfile(p.ruleProfile))throw Error('Invalid character rule record.');
       for(const key of ['battleDisplay','resultDisplay'])if(s[key]!==undefined&&(!Array.isArray(s[key])||s[key].length>20||s[key].some(line=>typeof line!=='string'||line.length>10000)))throw Error('Invalid battle display.');
       if(p.mapColor!==undefined&&!C.playerColors.some(c=>c.color===p.mapColor))throw Error('Invalid character map color.');
+      if(s.tradeMode!==undefined&&!['menu','buy','inquire','sell','confirmBuy','confirmSell'].includes(s.tradeMode)||s.tradePage!==undefined&&(!Number.isSafeInteger(s.tradePage)||s.tradePage<0)||s.tradeItem!==undefined&&typeof s.tradeItem!=='string')throw Error('Invalid trade menu.');
+      if(s.tradeMode!==undefined&&!s.market||['confirmBuy','confirmSell'].includes(s.tradeMode)&&!world.config.items.some(i=>i.id===s.tradeItem))throw Error('Invalid trade selection.');
       if(p.previousDifficulty!==undefined&&!['Easy','Moderate'].includes(p.previousDifficulty))throw Error('Invalid previous difficulty.');
       if(world.realmRevision===1&&p.HP>0&&!s.won&&p.difficulty!=='Original')throw Error('Living characters must use the shared Original world.');
       if(s.inquireOffer){
@@ -166,7 +177,7 @@
       const c=C.validate(config);if(!this.spawnCandidates(this.s.map,c).length)throw Error('Those starting bounds contain no connected passable terrain in this world.');
       const changed=JSON.stringify(c)!==JSON.stringify(this.s.config);if(changed&&this.s.players.some(a=>a.game?.p)){
         this.s.custom=true;for(const a of this.s.players)if(a.game?.p){a.game.p.custom=true;if(isLiving(a)){const profile=a.game.p.ruleProfile||(a.game.p.ruleProfile={initial:null,changes:[]});profile.changes.push({turn:a.game.p.totalTurns,features:World.ruleSnapshot(c)});profile.changes=profile.changes.slice(-100);}}
-      }if(changed)for(const a of this.s.players)if(a.game?.market==='inquire'){a.game.market=null;delete a.game.inquireOffer;}
+      }if(changed)for(const a of this.s.players)if(a.game?.market){if(a.game.market==='inquire'){a.game.market=null;delete a.game.inquireOffer;delete a.game.tradeMode;delete a.game.tradePage;}else {a.game.tradeMode='menu';a.game.tradePage=0;}delete a.game.tradeItem;}
       this.s.config=c;
     }
     regenerate(seed){
@@ -371,7 +382,7 @@
       const p=this.s.p;if(p.moves<1){if(!this.s.enemy)this.main();this.say('No turns remain. Log out and return to start the next '+this.world.s.config.moves+'-turn session.');return false;}
       p.moves--;p.totalTurns++;p.Day++;p.fleeShield=0;
       if(p.shield){p.AC=p.ACBACK;p.shield=0;}
-      const paid=this.paid();if(!paid){p.Food=Math.max(0,p.Food-1);if(!p.Food){p.HP-=2;this.say('You are very hungry! Need food!');}}
+      const paid=this.paid();if(!paid){const tenths=this.s.loc.type==='world'?5:1;p.Food=Math.max(0,(Math.round(p.Food*10)-tenths)/10);if(!p.Food){p.HP-=2;this.say('You are very hungry! Need food!');}}
       if(p.Cloak){p.ply=0;p.MANA=Math.max(0,p.MANA-3);if(p.MANA<3){p.Cloak=0;this.say("You're out of MANA!");}}else p.ply++;
       if(p.HP<1){this.die();return false;}this.level();this.main();
       if(encounters&&this.random()<C.chance(this.world.s.config,p,this.s.loc.type,p.ply>1))this.encounter('monster');return true;
@@ -386,7 +397,34 @@
     paid(){return this.world.s.config.features.inns&&this.s.loc?.type==='inn'&&this.s.paidInn===this.s.loc.area;}
     recover(){const p=this.s.p;p.HP=Math.min(p.MAXHP,p.HP+p.Con);if(p.MANA>=0)p.MANA=Math.min(p.MAXMANA,p.MANA+p.Con);}
     recordGuild(){} // Living Guild and historical records belong to the shared world.
-    treasure(){const before=this.s.p.AC;super.treasure();this.s.p.armorBonus+=Math.max(0,before-this.s.p.AC);}
+    awardFood(amount,message){
+      const reward=amount*2;this.s.p.Food=Math.round((this.s.p.Food+reward)*10)/10;this.say(message(reward));
+    }
+    treasure(){
+      const e=this.s.enemy;
+      if(e.treasure===1)return this.awardFood(e.bonus+this.r(1,6),amount=>'You get '+amount+' food from the '+pretty(e.name)+'.');
+      const before=this.s.p.AC;super.treasure();this.s.p.armorBonus+=Math.max(0,before-this.s.p.AC);
+    }
+    hunt(){
+      const p=this.s.p;
+      if(p.Food>99)return this.say("You can't carry anymore food!");
+      const n=this.r(1,6),difficulty=this.r(5,19)+this.r(5,19)+this.r(5,19),food=this.r(1,6)+p.Lev1;
+      if(n<3)return this.encounter('beast');
+      if(n===3)this.say("You don't find any game!");
+      else if(p.Stealth+p.Dex+p.Str>=difficulty)this.awardFood(food,amount=>'You got '+amount+' food!');
+      else this.say('You saw an animal, but it ran away...');
+      p.ply=0;this.day();
+    }
+    searchForSupplies(){
+      const p=this.s.p,n=this.r(1,7),damage=this.r(1,6);
+      if(n===1)this.say('You find....NOTHING!');
+      if(n===2){p.HP-=damage;this.say('Oops! You accidentally discovered a pit trap (the hard way)!');if(p.HP<1)return this.die();return this.encounter('beast');}
+      if(n===3){const gold=this.r(1,20);p.Gold+=gold;this.say('You have found '+gold+' pieces of gold!');}
+      if(n===4)this.awardFood(this.r(1,5),amount=>'You find a deserted campfire with '+amount+' food.');
+      if(n===5||n===6)return this.prompt(n===5?'foundHeal':'foundPoison','You have found a potion! Drink it (y/n)?');
+      if(n===7){p.HP-=5;this.say('From out of nowhere, a pit opens up from under you!','You lose 5 hit points.');return this.day();}
+      p.ply=0;this.day();
+    }
     encounter(kind){
       if(kind==='dragon'){if(!this.s.enemy)this.s.log=[];return super.encounter(kind);}
       const p=this.s.p,c=this.world.s.config,area=this.s.loc.type;
@@ -437,6 +475,7 @@
       const key=String(raw).trim().toUpperCase();
       if(this.s.mode==='ended'&&key==='Q'){this.s.logout=true;return;}
       if(this.s.mode==='main'&&key){this.s.log=[];delete this.s.resultDisplay;delete this.s.battleDisplay;} // A new action replaces the previous result panel.
+      if(this.s.mode==='main'&&this.s.market&&this.world.s.config.features.shops)return this.marketInput(key);
       if(this.s.mode==='name'&&this.world.s.players.some(a=>a.id!==this.id&&a.game?.p?.HP>0&&!a.game.won&&a.game.p.Name===key))return this.say('That living character name is already in use.');
       if(this.s.mode==='main'&&this.s.p.moves<1&&!['C','P','Q','?','X'].includes(key))return this.say('No turns remain. Save/logout, then log in for another session.');
       if(this.s.mode==='teleport'&&['1','2'].includes(key)){
@@ -455,6 +494,7 @@
       if(key==='E')return this.enter();
       if(key==='D')return this.disarmTraps();
       if(key==='I')return this.openMarket();
+      if(this.s.loc.type==='shop'&&['B','S'].includes(key)){this.openMarket();return this.setTrade(key==='B'?'buy':'sell');}
       if(key==='M')return this.say('Use the numeric keypad to move. E enters a city, cave, shop or staircase.');
       if(key==='Q')return this.prompt('quit','Do you really want to save and quit (y/n)?');
       if(key==='X')return this.say('Use World settings for add-ons and editable lists; ASCII/ANSI above changes display.');
@@ -487,7 +527,7 @@
       });
     }
     search(){
-      if(this.s.loc.type!=='dungeon')return super.search();
+      if(this.s.loc.type!=='dungeon')return this.searchForSupplies();
       let count=0;
       for(const [key] of this.nearbyTraps()){
         const [x,y]=key.split(',').map(Number),persistent=this.world.key(this,x,y),change=this.world.s.changes[persistent];
@@ -526,12 +566,12 @@
       }
       const feature=m.features?.[l.x+','+l.y];
       if(feature?.kind==='exit'){
-        this.s.paidInn=null;this.s.market=null;delete this.s.inquireOffer;this.s.loc=this.s.returns.pop()||{type:'world',area:'world',x:this.s.p.X,y:this.s.p.Y};this.say('You leave. Any inn protection ends.');return this.day();
+        this.s.paidInn=null;this.closeMarket();this.s.loc=this.s.returns.pop()||{type:'world',area:'world',x:this.s.p.X,y:this.s.p.Y};this.say('You leave. Any inn protection ends.');return this.day();
       }
       if(l.type==='city'&&feature&&['general','blacksmith','magical','inn'].includes(feature.kind)){
         if(!c.features[feature.kind==='inn'?'inns':'shops'])return this.say('That add-on is disabled.');
         this.s.returns.push(clone(l));const next=M.shop(feature.kind,feature.name);this.s.loc={...l,type:feature.kind==='inn'?'inn':'shop',area:l.site+':'+feature.kind,kind:feature.kind,name:feature.name,x:next.entry[0],y:next.entry[1]};
-        this.s.market=feature.kind==='inn'?null:feature.kind;delete this.s.inquireOffer;this.say(feature.kind==='inn'?'A PAID stay includes meals, rest and optional protection until you leave.':'Shop prices are lower than traveling Inquire offers.');return this.accountTurn(false);
+        this.s.market=feature.kind==='inn'?null:feature.kind;delete this.s.inquireOffer;if(this.s.market)this.setTrade('menu');this.say(feature.kind==='inn'?'A PAID stay includes meals, rest and optional protection until you leave.':'Shop prices are lower than traveling Inquire offers.');return this.accountTurn(false);
       }
       if(l.type==='dungeon'&&feature&&['up','down'].includes(feature.kind)){
         l.depth+=feature.kind==='down'?1:-1;l.area=l.site+':'+l.depth;const next=this.world.regionMap(l);
@@ -548,9 +588,63 @@
       this.say(l.type==='inn'?'Use Pay inn / Rest. Leave through O and press E.':'There is nothing to enter here. Find O to leave.');
     }
     openMarket(){
-      const c=this.world.s.config;this.s.market=this.s.loc.type==='shop'?this.s.loc.kind:'inquire';delete this.s.inquireOffer;
+      const c=this.world.s.config;if(!c.features.shops)return this.say('Trading is disabled in this world.');this.s.market=this.s.loc.type==='shop'?this.s.loc.kind:'inquire';delete this.s.inquireOffer;
       if(this.s.market==='inquire')this.s.inquireOffer=c.items.map(item=>{const markup=this.r(c.inquireMarkupMin,c.inquireMarkupMax);return {id:item.id,basePrice:item.price,markup,price:C.inquirePrice(item.price,markup)};});
-      this.say('Choose an item from the displayed list.');
+      this.setTrade('menu');this.say('Choose a trading key.');
+    }
+    setTrade(mode,page=0){this.s.tradeMode=mode;this.s.tradePage=page;delete this.s.tradeItem;}
+    closeMarket(){this.s.market=null;delete this.s.inquireOffer;delete this.s.tradeMode;delete this.s.tradePage;delete this.s.tradeItem;}
+    tradeItems(){return this.world.s.config.items.filter(i=>this.s.market==='inquire'||i.shop===this.s.market);}
+    saleItems(){
+      const p=this.s.p,stock=this.world.s.config.items,fields={food:'Food',key:'keys',rope:'ropes',potion:'potion',wand:'Wand'},offers=[];
+      for(const item of stock){
+        const field=fields[item.kind];if(!field||p[field]<item.amount)continue;
+        const unit=Math.min(...stock.filter(i=>i.kind===item.kind).map(i=>i.price/i.amount));
+        const price=Math.floor(unit*item.amount*(item.kind==='food'?.6:.7));
+        if(price>0)offers.push({id:item.id,name:item.name,kind:item.kind,amount:item.amount,price});
+      }
+      for(const [kind,field] of [['sword','Sword'],['armor','armorBonus']]){
+        const candidates=stock.filter(i=>i.kind===kind&&i.amount<=p[field]);if(!candidates.length||p[field]<=0)continue;
+        const amount=Math.max(...candidates.map(i=>i.amount)),item=candidates.filter(i=>i.amount===amount).sort((a,b)=>a.price-b.price)[0],price=Math.floor(item.price*.7);
+        if(price>0)offers.push({id:item.id,name:'Current '+kind+' (+'+p[field]+')',kind,amount:p[field],price});
+      }
+      return offers;
+    }
+    marketView(){
+      const p=this.s.p,shop=this.s.loc.type==='shop',mode=this.s.tradeMode||'menu',stock=mode==='sell'||mode==='confirmSell'?this.saleItems():this.tradeItems(),page=Math.min(this.s.tradePage||0,Math.max(0,Math.ceil(stock.length/9)-1)),items=stock.slice(page*9,page*9+9);
+      const heading=shop?(this.s.loc.name||'Shop'):'Traveling Inquire merchant';
+      const options=[],add=(key,label,disabled=false)=>options.push({key,label,disabled});let text=heading+'\n';
+      if(mode==='menu'){
+        add('B','Buy / inquire about stock');add('S','Sell');add('Q','Return to game commands');
+      }else if(mode==='confirmBuy'||mode==='confirmSell'){
+        const item=stock.find(i=>i.id===this.s.tradeItem),sell=mode==='confirmSell';
+        if(item){const price=sell?item.price:this.priceFor(item);text+=(sell?'Sell ':'Buy ')+item.name+' for '+price+' gold?';
+          if(sell&&['sword','armor'].includes(item.kind))text+='\nSelling removes the entire equipped '+item.kind+' bonus.';
+          text+='\nA completed trade uses one normal turn.';add('Y',sell?'Sell':'Buy',p.moves<1||!sell&&p.Gold<price);add('N','Cancel');}
+        else {text+='This item is no longer available.';add('Q','Return to menu');}
+      }else{
+        const sell=mode==='sell';text+=(sell?'Choose what to sell':'Choose what to buy')+' — page '+(page+1)+' of '+Math.max(1,Math.ceil(stock.length/9));
+        if(!shop&&!sell)text+='\nPurchase prices include the traveling Inquire markup.';
+        if(sell)text+='\nFood sells at 60%; other items at about 70% of shop value. Prices round down.';
+        if(!items.length)text+='\nNothing available'+(sell?' to sell.':'.');
+        for(const [index,item] of items.entries())add(String(index+1),item.name+' — '+(sell?item.price:this.priceFor(item))+' gold');
+        if(page>0)add('P','Previous page');if((page+1)*9<stock.length)add('N','Next page');add('Q','Return to buy/sell menu');
+      }
+      return {text,options,page};
+    }
+    marketInput(key){
+      if(key==='I'){this.setTrade('menu');return;}
+      const mode=this.s.tradeMode||'menu',view=this.marketView();
+      if(!view.options.some(o=>o.key===key))return this.say('Choose one of the displayed trading keys. I returns to the buy/sell menu.');
+      if(key==='Q'){if(mode!=='menu')this.setTrade('menu');else this.closeMarket();return;}
+      if(mode==='menu'){this.setTrade(key==='B'?'buy':'sell');return;}
+      if(mode==='confirmBuy'||mode==='confirmSell'){
+        const page=this.s.tradePage||0;if(key==='Y'){if(mode==='confirmSell')this.sell(this.s.tradeItem);else this.buy(this.s.tradeItem);}
+        this.setTrade(mode==='confirmSell'?'sell':'buy',page);return;
+      }
+      if(key==='N'||key==='P'){this.setTrade(mode,view.page+(key==='N'?1:-1));return;}
+      const stock=mode==='sell'?this.saleItems():this.tradeItems(),item=stock[view.page*9+Number(key)-1];
+      if(item){this.s.tradePage=view.page;this.s.tradeMode=mode==='sell'?'confirmSell':'confirmBuy';this.s.tradeItem=item.id;}
     }
     priceFor(item){
       if(this.s.market!=='inquire')return item.price;
@@ -571,6 +665,16 @@
       if(item.kind==='sword')p.Sword=item.amount;
       if(item.kind==='armor'){p.AC-=item.amount-p.armorBonus;p.armorBonus=item.amount;}
       this.say('You buy '+item.name+' for '+price+' gold.');this.accountTurn(this.s.loc.type!=='shop');
+    }
+    sell(id){
+      const p=this.s.p,l=this.s.loc;
+      if(this.s.mode!=='main'||this.world.fightFor(this.id)||!this.world.s.config.features.shops||!this.s.market||l.type!=='shop'&&this.s.market!=='inquire')throw Error('Open a shop or Inquire outside combat to sell.');
+      if(p.moves<1)throw Error('No turns remain.');const item=this.saleItems().find(i=>i.id===id);if(!item)throw Error('You do not have that item to sell.');
+      const field=({food:'Food',key:'keys',rope:'ropes',potion:'potion',wand:'Wand'})[item.kind];
+      if(field)p[field]=item.kind==='food'?Math.round((p[field]-item.amount)*10)/10:p[field]-item.amount;
+      if(item.kind==='sword')p.Sword=0;
+      if(item.kind==='armor'){p.AC+=p.armorBonus;if(p.shield)p.ACBACK+=p.armorBonus;p.armorBonus=0;}
+      p.Gold+=item.price;this.say('You sell '+item.name+' for '+item.price+' gold.');this.accountTurn(l.type!=='shop');
     }
     payInn(){
       const c=this.world.s.config,p=this.s.p;if(!c.features.inns||this.s.loc.type!=='inn'||this.s.mode!=='main')throw Error('Enter an inn outside combat.');if(this.paid())throw Error('This visit is already paid.');if(p.Gold<c.innPrice)throw Error('Not enough gold for the inn.');if(p.moves<1)throw Error('No turns remain.');

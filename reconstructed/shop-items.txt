@@ -1,5 +1,5 @@
 # id kind amount price shop name
-food food 5 10 general Five days of food
+food food 10 5 general 10 food
 key key 1 15 general Dungeon key
 rope rope 1 25 general Rope
 potion potion 1 70 magical Healing potion

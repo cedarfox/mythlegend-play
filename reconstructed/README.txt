@@ -128,6 +128,14 @@ Shop and Inquire stock share an editable item catalog. Inquire is a traveling
 seller, rolling an integer 10–40% markup per item by default (adjustable).
 Prices are shown before purchase and remain fixed for that offer. Shops use the recovered sword prices, 70-gold healing
 potion, 400-gold wand and 250-gold fighting potion as base prices.
+The standard food pack supplies 10 food for 5 gold at a shop; Inquire adds
+its normal markup. Existing untouched 5-food/10-gold packs upgrade on load;
+custom food items and prices are preserved.
+Shops and traveling Inquire merchants buy 10 food for 3 gold. Other owned
+items sell at about 70% of their shop value, rounded down to whole gold.
+Unused healing potions, wands, keys, rope, and equipped sword/armor bonuses
+can be sold. Selling a sword or armor removes its entire equipped bonus.
+Already-used stat potions are not stored items. Each trade uses one turn.
 Food packs, keys, rope and armor prices are reconstructed. New armor uses
 power-squared pricing initially (+1 150, +2 600), editable in the catalog.
 Buying a sword or armor upgrades to its stated bonus; equal/weaker purchases
@@ -143,6 +151,14 @@ Leave through O to end the paid stay. Returning requires a new payment.
 With PvP off, meals and safe active recovery still make inns useful.
 
 TURN COUNTERS / GUILD / HISTORY
+Food costs 0.5 per outdoor world turn and 0.1 per city/dungeon turn,
+including shops and unpaid inns. Paid inn stays still include meals.
+Food is kept to tenths; hunger damage applies when food reaches zero.
+Hunting, food loot from monsters/beasts, and food found while searching
+award twice their previous food amounts. Other rewards and encounter odds
+are unchanged. Food quantities are described as food, not days of food.
+Individual combat rounds and free menus still do not use food.
+
 Every character has its own independent total turns, game Day, combat-round
 counter and turns remaining. Other players do not advance your food/day.
 Default allowance: 9,999 turns per SESSION. It resets only on login after
@@ -740,3 +756,12 @@ November 1989 version. MythLegend 1.0 was registered with the Copyright
 Office in June 1990; its original program has not been found or recovered.
 Reconstructed is intended to resemble that later design, not to claim the
 original 1.0 program has been recovered. Each edition keeps separate saves.
+
+BBS TRADING
+I) Inquire opens the buy/sell menu anywhere in a shop, without requiring a
+specific square, or calls the traveling merchant outside a shop. B buys, S
+sells and Q returns. Choose numbered items, N/P for additional pages, then
+Y/N to confirm or cancel. I returns to the buy/sell menu from any trade view.
+Browsing, changing pages, and canceling are free. Completed trades use one
+normal turn: 0.5 food outdoors, 0.1 in cities/dungeons/shops, or included meals
+during a paid inn stay. Traveling purchases retain their existing markup.
