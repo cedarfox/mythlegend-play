@@ -1,4 +1,4 @@
-/* MythLegend Reconstructed 0.1112. Copyright (c) 2026 Mark Fox / Foxware.
+/* MythLegend Reconstructed 0.1113. Copyright (c) 2026 Mark Fox / Foxware.
  * Original game copyright (c) 1989, 1990 Mark Fox / Foxware. See LICENSE.txt.
  * Pure shared-world actions: persistence/locking belong to the browser adapter. */
 (function(g){
@@ -373,6 +373,7 @@
     }
     view(){
       const v=super.view();
+      if(this.s.p)v.text=v.text.replace('Food: '+this.s.p.Food,'Food: '+Math.floor(this.s.p.Food));
       if(this.s.mode==='ended'){v.text+='\nQ) Save / Exit';v.keys=[...v.keys,'Q'];}
       if(this.s.p&&['roll','character'].includes(this.s.mode))v.text=v.text.replace('Armor Class:', 'Stealth: '+this.s.p.Stealth+'\nArmor Class:');
       if(this.s.mode==='character'&&this.world.s.config.features.armorDamageReduction)v.text+='\nArmor damage reduction: '+this.s.p.armorBonus+' (physical hits; at least 1 damage)';

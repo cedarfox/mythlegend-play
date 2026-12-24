@@ -1,4 +1,4 @@
-MYTHLEGEND RECONSTRUCTED 0.1112 — BROWSER EDITION
+MYTHLEGEND RECONSTRUCTED 0.1113 — BROWSER EDITION
 
 FIRST USE AND FIXED WORLD RULES (0.1109)
 Before registering players, set up the world name/operator, map seed, starting
@@ -154,6 +154,8 @@ TURN COUNTERS / GUILD / HISTORY
 Food costs 0.5 per outdoor world turn and 0.1 per city/dungeon turn,
 including shops and unpaid inns. Paid inn stays still include meals.
 Food is kept to tenths; hunger damage applies when food reaches zero.
+The food display rounds down to whole units; the fraction is still stored
+and used for consumption, rewards, purchases, sales and saved games.
 Hunting, food loot from monsters/beasts, and food found while searching
 award twice their previous food amounts. Other rewards and encounter odds
 are unchanged. Food quantities are described as food, not days of food.
@@ -773,3 +775,8 @@ for 5 gold and buy 10 food for 3 gold. Other sellable items return about 70%
 of shop value. I opens keyboard buy/sell menus anywhere inside shops, with
 numbered choices and Y/N confirmation. Existing worlds upgrade safely; no
 reset is needed. Classic 0.95 remains unchanged.
+
+VERSION 0.1113 — WHOLE FOOD DISPLAY
+Food displays as a whole number, rounded down. The stored amount retains
+its tenths; this does not change food consumption, rewards, trade prices
+or starvation. Existing saves do not need a reset.
