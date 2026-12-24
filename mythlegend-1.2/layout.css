@@ -1,0 +1,163 @@
+/* Author-directed layout refinement: a compact command pair farther right. */
+.command-side{padding-left:24px}
+#commands{grid-template-columns:max-content max-content;justify-content:start;column-gap:22px}
+#commands button{overflow-wrap:normal;white-space:nowrap}
+@media(max-width:700px){.command-side{padding-left:8px}#commands{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}#commands button{white-space:normal;overflow-wrap:break-word}}
+@media(max-width:480px){.command-side{padding-left:0}#commands{grid-template-columns:1fr 1fr}}
+body[data-display=ascii] dialog,body[data-display=ascii] dialog *{color:#fff!important}
+body[data-display=ascii] .panel-top{background:#141414}
+/* Match Classic's terminal prose; ANSI map colors remain independent. */
+#description,#stats,#commands,#battleText{color:#b2e0e2}
+#messages{color:#e0d6b7}
+#mailNotice{padding:10px 16px;border-bottom:1px solid #486071;color:#b2e0e2}
+#mailNoticeText{font:13px/1.4 Consolas,'Courier New',monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 8px}
+
+/* Classic is the actual shared stylesheet, not an approximation. Only the
+   agreed map/multiplayer additions need geometry beyond that presentation. */
+main{font-size:inherit}
+nav button,nav a{font-size:inherit;background:transparent;border-color:transparent;padding:5px 9px}
+header>span.edition{font-size:inherit}
+#welcome,#creation{padding:0}
+#welcomeIntro,#creationScreen{min-height:350px;white-space:pre;overflow-x:auto;padding-bottom:8px}
+#welcome p{font-size:inherit;max-width:none}
+#loginForm{display:grid;gap:10px;align-items:start;max-width:72ch}
+#loginForm label{display:grid;grid-template-columns:22ch minmax(0,1fr);align-items:center}
+#loginForm input,#creationCommand{background:none;border:0;border-bottom:1px solid #5c777a;border-radius:0;color:#f2f6f1;font:inherit;padding:3px;min-width:20px}
+#loginForm button,#creationKeys button{font-size:12px;border:1px solid #30474b;padding:4px 7px;color:#b3c6c8;background:transparent}
+.terminal-note,#creationMessages{color:#e0d6b7}
+#creationMessages{min-height:60px;margin:14px 0 12px;padding-top:12px;border-top:1px solid #293a3c}
+#creationCommandForm{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+#creationPrompt{white-space:pre-wrap;display:block}
+#creationCommand{flex:1}
+#creationCommandForm button{border:1px solid #405358;font-size:12px}
+#creationKeys{display:flex;gap:4px;flex-wrap:wrap;padding-top:9px;border-top:1px solid #203133}
+#stats{padding:0;border:0;font-size:inherit;line-height:inherit}
+.layout{padding:14px 0;gap:22px;border-top:1px dashed #b2e0e2;margin-top:10px}
+#commands{row-gap:0}
+#commands button{font:inherit;line-height:inherit;padding:0;background:transparent}
+.directions{font:inherit;line-height:inherit}
+#description{padding:10px 0 0;min-height:3em;color:#e0d6b7}
+#battleText{padding:0;font:inherit;line-height:inherit}
+#messages{padding:12px 0 0;min-height:60px;margin:14px 0 12px;font:inherit;line-height:inherit}
+#commandForm{padding:0}
+#commandForm label{font-size:inherit;display:block}
+#command{padding:3px;background:none;border:0;border-bottom:1px solid #5c777a;border-radius:0;color:#f2f6f1;font:inherit}
+#commandForm button{border:1px solid #405358;font-size:12px}
+#movement{padding:9px 0 0;border-top:1px solid #203133}
+#movement button{font-size:12px;border:1px solid #30474b;padding:4px 7px;color:#b3c6c8;background:transparent}
+#legend{padding:0;font-size:11px}
+#mailNotice{padding:0 0 10px}
+#error{padding:0}
+@media(max-width:700px){#commands button{font-size:inherit}.layout{padding:14px 0}}
+@media(max-width:650px){#terminal{min-height:560px;padding:16px 10px;font-size:12px}#welcomeIntro,#creationScreen{min-height:320px}#loginForm label{grid-template-columns:1fr}header>span.edition{font-size:10px}}
+
+/* A stable frame bounded by the actual viewport, with no forced minimum height. */
+body{height:100dvh;min-height:0;padding:clamp(6px,2vh,24px) clamp(6px,3vw,42px);overflow:hidden}
+#gameWindow{height:100%;min-height:0;display:flex;flex-direction:column}
+#gameWindow>header,#gameWindow>nav,#gameWindow>footer{flex-shrink:0}
+#gameWindow>#terminal{flex:1;min-height:0;overflow:hidden;padding-top:16px;padding-bottom:10px}
+#terminalContent{display:flow-root}
+#terminal #welcome,#terminal #creation{min-height:0}
+#play .layout{padding:10px 0;gap:22px}
+#map{font-size:inherit}
+#play #messages{min-height:0;margin:10px 0 0;padding-top:8px}
+#play #battleText:empty,#play #messages:empty{display:none}
+#play #description{min-height:0;padding:6px 0}
+#play #commandForm{margin:8px 0}
+#legend{margin:6px 0 0;line-height:1.3}
+#play:not([data-mode=main]) .directions{display:none}
+#play[data-mode=character] .layout>div:first-child{display:none}
+#play[data-mode=character] .layout{grid-template-columns:1fr}
+#play[data-mode=character] .command-side{padding-left:0}
+#play[data-mode=character] #description{display:none}
+#play[data-mode=character] #battleText{white-space:pre-wrap}
+#welcomeIntro,#creationScreen{min-height:0}
+#creationMessages:empty{display:none}
+@media(max-width:650px){body{padding:0}#gameWindow{height:100dvh;min-height:0}}
+
+/* Combat: cyan status/choices left, amber action history to their right. */
+#play:is([data-mode=combat],[data-mode=battlecast]) .command-side{
+  display:grid;grid-template-columns:minmax(20ch,.9fr) minmax(0,1.2fr);
+  column-gap:24px;align-items:start;
+}
+#play:is([data-mode=combat],[data-mode=battlecast]) #battleText{grid-column:1;grid-row:1;min-width:0}
+#play:is([data-mode=combat],[data-mode=battlecast]) #commands{grid-column:1;grid-row:2}
+#play:is([data-mode=combat],[data-mode=battlecast]) #contextActions{grid-column:1;grid-row:3}
+#play:is([data-mode=combat],[data-mode=battlecast]) #messages{
+  grid-column:2;grid-row:1 / span 3;border-top:0;margin:0;padding:0;
+  white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;
+}
+#battleText .combat-choice{display:block;text-align:left;font:inherit;line-height:inherit;color:inherit;padding:0;border:0;white-space:pre-wrap}
+#battleText .combat-choice:hover{color:white;background:#16497b}
+
+/* Keep the action history in its right-hand column after combat, too. */
+#play[data-mode=main] .command-side{
+  display:grid;grid-template-columns:max-content minmax(0,1fr);
+  column-gap:24px;align-items:start;
+}
+#play[data-mode=main] #commands{grid-column:1;grid-row:1}
+#play[data-mode=main] .directions{grid-column:1;grid-row:2}
+#play[data-mode=main] #contextActions{grid-column:1;grid-row:3}
+#play[data-mode=main] #messages{
+  grid-column:2;grid-row:1 / span 3;border-top:0;margin:0;padding:0;
+  white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;
+}
+#play #description{color:#fff}
+
+/* Rating words carry meaning in ASCII too; ANSI adds the agreed colors. */
+.challenge-rating{font-weight:bold}
+.challenge-rating.favorable{color:#77d58b}
+.challenge-rating.typical{color:#eed276}
+.challenge-rating.challenging{color:#ffb35b}
+.challenge-rating.most-challenging{color:#ff8585}
+.challenge-rating.unrated{color:#b4c3cc}
+#creationRating{margin:8px 0 12px}
+
+#creationColors{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:6px 0 12px}
+#creationColors button{font-size:11px;text-align:left;padding:3px;border:1px solid #405358}
+#creationColors button{outline:none}
+@media(max-width:650px){#creationColors{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+#creationColorPages{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11px;margin:4px 0 12px}
+#creationColorPages button{border:1px solid #405358;padding:3px 7px}
+#creationColors button:disabled{opacity:.35;text-decoration:line-through}
+
+#creationColors button[aria-pressed=true],#creationColors button:hover{background:#05090c}
+
+#creationColors button.color-highlight,#creationColors button:focus-visible{outline:2px solid #6de5ed;outline-offset:1px}
+
+#gameWindow[data-display=ansi] [data-terrain="!"]{color:#ff8585}
+#gameWindow[data-display=ansi] [data-terrain="T"]{color:#b4c3cc}
+#creationScreen .ended-choice{display:block;font:inherit;line-height:inherit;color:inherit;text-align:left;padding:0;border:0;background:transparent}
+#creationScreen .ended-choice:hover{color:#fff;background:#16497b}
+
+/* Restore the earlier blue-gray menu panels and bordered controls. */
+#panelBody p{white-space:pre-line}
+#panelBody .world-warning{color:#e0d6b7;white-space:pre-wrap}
+#panelBody .world-question{color:#b2e0e2;margin:18px 0 12px}
+#panelBody button.world-choice{display:inline-block;margin:4px 4px 0 0;border:1px solid #7b919c;padding:5px 9px}
+#panelBody fieldset{border:0;padding:0;margin:0;min-width:0}
+#panelBody fieldset:disabled :is(input,textarea,select){opacity:.85}
+#worldSetup pre{font:inherit;line-height:inherit;white-space:pre-wrap}
+body:not([data-display=ascii]) #panelBody .danger-action{color:#ff8585;border-color:#aa4b4b}
+body:not([data-display=ascii]) #panelBody .danger-action:hover{color:#ffd0d0;background:#4b1c25}
+body:not([data-display=ascii]) #panelBody .world-warning{color:#ff8585}
+
+/* BBS trading shares the main command column and text size. */
+#play[data-mode=trade] .command-side{display:block}
+#market:empty{display:none}
+#market{padding:0;color:#b2e0e2}
+#market pre{font:inherit;line-height:inherit;white-space:pre-wrap;margin:0 0 12px}
+#market button{display:block;font:inherit;line-height:inherit;text-align:left;color:inherit;background:transparent;border:0;padding:0;margin:0;white-space:normal}
+#market button:hover{color:white;background:#16497b}
+
+#contextActions button.inn-choice{display:block;font:inherit;line-height:inherit;padding:0;margin:0;background:transparent;border:0;color:inherit;text-align:left}
+
+/* Gameplay choices are terminal text; keyboard input is the interaction. */
+#play .command-choice{display:block;font:inherit;line-height:inherit;cursor:default}
+#commands .command-choice{white-space:nowrap}
+#market .command-choice{padding:0;margin:0;color:inherit}
+#play .command-choice[aria-disabled=true]{opacity:.5}
+#battleText .combat-choice:hover{color:inherit;background:transparent}
+#movement:empty{display:none}
+@media(max-width:1100px){#commands .command-choice{white-space:normal}}

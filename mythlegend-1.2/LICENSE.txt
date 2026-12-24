@@ -1,0 +1,75 @@
+MYTHLEGEND — PERSONAL PLAY AND UNCHANGED SHARING LICENSE
+
+Original MythLegend game and later original development:
+Copyright (c) 1989, 1990 Mark Fox / Foxware.
+The recovered v0.95 source bears the 1989 copyright notice; the later
+original work is associated with 1990. Those historical notices remain intact.
+Author-authorized browser adaptations and reconstruction:
+Copyright (c) 2026 Mark Fox / Foxware.
+All rights reserved except for the express permissions below.
+
+ORIGINAL AUTHOR AND REQUIRED CREDIT
+MythLegend was created by Mark Fox under Foxware in 1989 and 1990.
+The browser editions, including MythLegend Classic 0.95 and MythLegend
+Reconstructed, are adaptations or remakes based on that original copyrighted
+game. Reconstructed is not the recovered original MythLegend 1.0.
+All shared copies and hosted editions must retain this credit:
+"Based on the original MythLegend game by Mark Fox / Foxware.
+ Copyright (c) 1989, 1990 Mark Fox / Foxware.
+ Author-authorized browser adaptation/reconstruction, copyright (c) 2026
+ Mark Fox / Foxware."
+Retain the supplied in-game credits and display the original-author credit
+where recipients can readily find it, such as the game's License & credits
+screen. A remake or new version does not remove the original authorship
+or copyright and does not grant an open-source license.
+
+1. WHAT YOU MAY DO
+You may download, keep backup copies of, and play MythLegend for free
+for your own personal, noncommercial use. You may give other people
+complete, unchanged copies of this package free of charge, provided
+you include this license, the credits, and all accompanying notices.
+The recipient receives the same limited permissions under this license.
+You may host a complete, unchanged browser edition for free noncommercial
+play, without advertising, access fees, or other monetization, while keeping
+this license and the required credits accessible to players.
+
+2. WHAT YOU MAY NOT DO WITHOUT WRITTEN PERMISSION
+You may not sell the game or package, charge for access, include it in
+a paid bundle or subscription, monetize its use through advertisements,
+or otherwise use it commercially. You may not modify, translate, port,
+adapt, or distribute modified versions of the game, its code, text, or
+assets. You may not remove or alter the copyright, authorship, license,
+or credit notices. Receiving source code does not grant an open-source
+license or permission to create derivative works.
+
+3. NORMAL PLAY AND TECHNICAL COPIES
+Normal gameplay, changing the supplied settings, creating and restoring
+save files, and the technical copies made by a browser to run the game
+are permitted. These actions are not prohibited modifications. Your
+personal save files are not required when sharing the game package.
+For personal play, this includes using Game setup or editing the supported
+settings in settings.js, including creature-table overrides and other
+supplied editors for personal game settings, maps, creatures or shop items.
+It does not
+grant permission to distribute modified game packages.
+
+4. SCOPE AND AUTHOR-APPROVED DEVELOPMENT
+This license covers the MythLegend game material, author-authorized Classic
+and Reconstructed browser editions, and accompanying code, text, assets and
+documentation distributed with this license, to the extent owned by
+Mark Fox / Foxware. The same terms apply across these MythLegend editions.
+Development and bug fixes expressly authorized by the copyright owner
+are permitted under that authorization; this does not grant recipients
+a general right to modify the game. Unrelated works in this repository,
+including Death Wheel, are not licensed by this document. Separately
+identified third-party components remain under their own licenses;
+their permissions are not restricted by this document.
+
+5. NO OTHER RIGHTS OR WARRANTY
+No ownership, trademark rights, or other permissions are granted by
+implication. The game is provided as is, without warranties, to the
+extent permitted by applicable law. This notice does not exclude
+rights or remedies that applicable law does not allow to be excluded.
+
+For uses outside these permissions, obtain written permission from
+Mark Fox / Foxware through the distributor of this package.

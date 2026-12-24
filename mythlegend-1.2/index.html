@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>MythLegend 1.2 1.2000 — Browser Edition</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="classic/presentation.css"><link rel="stylesheet" href="layout.css?v=1.2000">
+<link rel="icon" href="assets/mythlegend.ico" sizes="any"><link rel="apple-touch-icon" href="assets/mythlegend-icon.png"></head>
+<body><main id="gameWindow" data-display="ansi">
+  <header><span class="window-mark" aria-hidden="true">▣</span><h1>MythLegend 1.2 1.2000 <span class="title-copyright" title="Browser reconstruction © 2026 Mark Fox / Foxware">· © 2026 Foxware</span></h1><span class="edition" id="characterTitle">The Foxes Den BBS · Local multiplayer</span><div class="display"><button id="ascii" aria-pressed="false">ASCII</button><button id="ansi" aria-pressed="true">ANSI</button><button id="fullscreen" aria-label="Toggle full screen">↗</button></div></header>
+  <nav aria-label="Game tools"><button id="instructions">Instructions</button><button id="guide">Browser guide</button><button id="license">License &amp; credits</button><button id="settings">Game setup</button><button id="players" hidden>Players</button><button id="mail" hidden>Nearby / Messages</button><button id="guild">Guild</button><button id="history">Player record</button><button id="chooseEdition">Choose edition</button><span class="spacer"></span><button id="refreshWorld" title="Reload saved state without resetting the world">Refresh view</button><button id="logout" hidden>Save / Logout</button></nav>
+  <section id="terminal" aria-label="MythLegend game terminal"><div id="terminalContent">
+  <section id="worldSetup" hidden><pre>Create a MythLegend world
+
+Choose the world settings before the first adventurer enters.
+They will be locked when the world is created.
+Reconstructed world backups cannot be imported.</pre><p><button id="startWorldSetup">S) Set up this world</button> <button id="restoreFirstWorld">R) Restore a MythLegend 1.2 world</button></p></section>
+  <section id="welcome"><pre id="welcomeIntro"></pre><p id="worldGreeting">Enter the Foxes Den BBS</p>
+    <form id="loginForm"><label>Player login <input id="loginName" maxlength="24" autocomplete="username" required pattern="[A-Za-z0-9_-]+"></label><label>Local game password <input id="password" type="password" maxlength="128" autocomplete="current-password" required></label><div><button type="submit">Log in</button><button id="register" type="button">Create player account</button></div></form>
+    <p class="terminal-note">Local players share this browser's world. Use a game-only password.<br>Different computers require a future server. Back up your world regularly.</p><p class="terminal-note">Monsters generally grow tougher to the north; beasts grow tougher to the east.</p>
+  </section>
+  <section id="creation" hidden><pre id="creationScreen"></pre><div id="creationRating" hidden></div><section id="creationAppearance" hidden><p>Choose your @ color (ANSI). Arrow keys browse, Enter selects, Esc returns to stats.<br>Press C from the stats prompt to focus colors. Taken colors are reserved:</p><div id="creationColors" aria-label="Character map color"></div><div id="creationColorPages"></div></section><pre id="creationMessages" role="status" aria-live="polite"></pre><form id="creationCommandForm" autocomplete="off"><label id="creationPrompt" for="creationCommand">&gt;</label><input id="creationCommand" maxlength="24" spellcheck="false" aria-label="Character creation command"><button type="submit">Enter ↵</button></form><div id="creationKeys" aria-label="Character creation choices"></div></section>
+  <section id="play" hidden>
+    <section id="mailNotice" hidden aria-label="Waiting character message"><pre id="mailNoticeText"></pre><span id="readMail" class="command-choice">Y) Read / Reply / Delete</span></section>
+    <div id="stats" aria-label="Your character statistics"></div>
+    <div class="layout"><div><div id="map" role="img" aria-label="17 by 17 map"><div id="terrain" aria-hidden="true"></div><span id="self" aria-hidden="true">@</span></div><div class="map-caption" id="mapCaption">17 × 17 · @ stays centered</div></div><div class="command-side"><pre id="battleText"></pre><div id="commands" aria-label="Game commands"></div><div id="market" aria-label="Trading options"></div><div id="contextActions"></div><pre id="messages" role="status" aria-live="polite"></pre></div></div>
+    <div id="description"></div>
+    <form id="commandForm" autocomplete="off"><label id="prompt" for="command">&gt;</label><input id="command" maxlength="60" spellcheck="false" aria-label="Game command"></form>
+    <div id="movement" aria-label="Movement buttons"></div><p class="legend" id="legend"></p>
+  </section>
+  <p id="error" role="alert"></p></div></section><footer><span id="saveStatus">Starting…</span><span>Keyboard commands work immediately · ? shows the menu</span></footer>
+</main>
+<dialog id="panel"><div class="panel-top"><h2 id="panelTitle"></h2><button id="closePanel">Close ×</button></div><div id="panelBody"></div></dialog>
+<input id="restoreFile" type="file" accept=".json,application/json" hidden>
+<script src="local-data.js" data-game="mythlegend"></script><script src="classic/original-data.js"></script><script src="classic/settings.js"></script><script src="classic/engine.js?v=1.2000"></script><script src="maps.js?v=1.2000"></script><script src="player-color-data.js"></script><script src="config.js?v=1.2000"></script><script src="rating-data.js"></script><script src="character-rating.js"></script><script src="world.js?v=1.2000"></script><script src="documents.js?v=1.2000"></script><script src="color-picker.js"></script><script src="app.js?v=1.2000"></script>
+</body></html>

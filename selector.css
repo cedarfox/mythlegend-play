@@ -72,3 +72,6 @@ body{margin:0;padding:20px;background:radial-gradient(ellipse at top,#283842,#10
 #mythlegend-editions .ml-deathwheel{margin-top:20px;padding:14px 18px;border-color:#668368;background:#203d2b;color:#b5edb5;font-size:17px}
 #mythlegend-editions .ml-deathwheel small{display:block;margin-top:5px;color:#c2d7c4;font-size:12px;font-weight:normal}
 #mythlegend-editions .ml-deathwheel:hover{background:#2c5038}
+
+@media(min-width:1150px){#mythlegend-editions .ml-choices{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#mythlegend-editions .ml-new{border-color:#d6bc76}
