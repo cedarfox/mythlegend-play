@@ -1,4 +1,4 @@
-MYTHLEGEND 1.2 — PRERELEASE BUILD 1.2000
+MYTHLEGEND 1.2 — PRERELEASE BUILD 1.2001
 Mark Fox / Foxware
 
 A NEW GAME LINE
@@ -198,3 +198,8 @@ MythLegend 1.2 browser line © 2026 Mark Fox / Foxware.
 This line is based on Reconstructed 0.1118 and the recovered Classic 0.95
 material. It does not change or replace those separate published editions.
 See LICENSE.txt for the unchanged permission and copyright terms.
+
+EQUIPMENT — BUILD 1.2001
+Monster and PvP loot replaces your sword or armor only when stronger.
+Bonuses never add together. Equal or weaker equipment leaves yours unchanged.
+Existing saved equipment is retained when updating.

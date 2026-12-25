@@ -1,4 +1,4 @@
-MythLegend 1.2 — Build 1.2000
+MythLegend 1.2 — Build 1.2001
 Default outdoor minimum coordinates
 Both X AND Y must meet the listed pair.
 

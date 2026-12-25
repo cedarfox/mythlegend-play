@@ -1,4 +1,4 @@
-/* MythLegend 1.2 1.2000. Copyright (c) 2026 Mark Fox / Foxware.
+/* MythLegend 1.2 1.2001. Copyright (c) 2026 Mark Fox / Foxware.
  * Original game copyright (c) 1989, 1990 Mark Fox / Foxware. See LICENSE.txt.
  * Pure shared-world actions: persistence/locking belong to the browser adapter. */
 (function(g){
@@ -375,7 +375,7 @@
       const p=winner.s.p,q=loser.s.p;
       const food=q.Food,carried=winner.addFood(food);q.Food=0;if(carried<food)winner.say('You leave '+Math.round((food-carried)*10)/10+' food behind; food capacity is '+winner.foodCapacity()+'.');
       for(const key of ['Gold','Wand','potion','keys','ropes']){p[key]+=q[key];q[key]=0;}
-      p.Sword+=q.Sword;q.Sword=0;p.AC-=q.armorBonus;if(p.shield)p.ACBACK-=q.armorBonus;p.armorBonus+=q.armorBonus;q.AC+=q.armorBonus;if(q.shield)q.ACBACK+=q.armorBonus;q.armorBonus=0;
+      winner.equipStronger('sword',q.Sword);q.Sword=0;winner.equipStronger('armor',q.armorBonus);q.AC+=q.armorBonus;if(q.shield)q.ACBACK+=q.armorBonus;q.armorBonus=0;
     }
     relocateAndRest(id){
       const a=this.game(id),l=a.s.loc,m=this.map(a),choices=M.component(m,l.x,l.y).filter(([x,y])=>{const d=Math.max(Math.abs(x-l.x),Math.abs(y-l.y));return d>=2&&d<=5;});
@@ -447,14 +447,20 @@
       if(type===2&&p.Stealth<18){p.Stealth++;return this.say('You found a Stealth +1 potion and drink it. Stealth is now '+p.Stealth+'.');}
       p.potion++;this.say('You found a healing potion on the monster!');
     }
+    equipStronger(kind,bonus){
+      const p=this.s.p,field=kind==='sword'?'Sword':'armorBonus';
+      if(bonus<=p[field])return false;
+      if(kind==='armor'){const improvement=bonus-p.armorBonus;p.AC-=improvement;if(p.shield)p.ACBACK-=improvement;}
+      p[field]=bonus;return true;
+    }
     treasure(){
       const e=this.s.enemy,p=this.s.p;
       if(e.kind==='monster'&&e.treasure===2){const base=e.bonus+this.r(1,6),fortune=this.r(1,6);if(fortune===1)return this.say('You find no gold on the '+pretty(e.name)+'.');const hpBonus=Math.ceil(this.startingMonsterHP(e)/2),gold=Math.round(base*[0,0,.9,1,1.1,1.2,1.3][fortune])+hpBonus;p.Gold+=gold;return this.say('You find '+gold+' gold on the '+pretty(e.name)+' (including '+hpBonus+' for its starting HP).');}
       if(e.treasure===3){
         this.r(1,6);const type=this.r(1,3);
         if(type===1)this.dropPotion();
-        if(type===2){const bonus=this.r(0,2);p.Sword+=bonus;this.say(bonus?'You found a +'+bonus+' sword!':"You don't find anything on the monster.");}
-        if(type===3){p.AC--;if(p.shield)p.ACBACK--;p.armorBonus++;this.say('You found some +1 leather!');}
+        if(type===2){const bonus=this.r(0,2);if(!bonus)this.say("You don't find anything on the monster.");else this.say('You found a +'+bonus+' sword! '+(this.equipStronger('sword',bonus)?'It replaces your sword.':'You keep your equal or stronger sword.'));}
+        if(type===3)this.say('You found some +1 leather! '+(this.equipStronger('armor',1)?'It replaces your armor.':'You keep your equal or stronger armor.'));
         return;
       }
       if(e.treasure===1)return this.awardFood(e.bonus+this.r(1,6),amount=>'You get '+amount+' food from the '+pretty(e.name)+'.');
