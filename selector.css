@@ -75,3 +75,4 @@ body{margin:0;padding:20px;background:radial-gradient(ellipse at top,#283842,#10
 
 @media(min-width:1150px){#mythlegend-editions .ml-choices{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #mythlegend-editions .ml-new{border-color:#d6bc76}
+#mythlegend-editions .ml-note a{color:var(--ml-cyan)}
